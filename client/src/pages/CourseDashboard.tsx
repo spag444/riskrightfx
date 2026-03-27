@@ -121,7 +121,7 @@ export default function CourseDashboard() {
                       <h3 className="font-semibold text-sm leading-tight" style={{ color: "#1A1A2E" }}>
                         {mod.title}
                       </h3>
-                      <p className="text-xs mt-0.5" style={{ color: "#AAA" }}>{mod.pages} pages</p>
+                      <p className="text-xs mt-0.5" style={{ color: "#AAA" }}>{mod.pages.length} pages</p>
                     </div>
                   </div>
                   {done
