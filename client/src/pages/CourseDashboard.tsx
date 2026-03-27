@@ -4,10 +4,12 @@
 // Shows: progress bar, module grid, completion status
 // ============================================================
 
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
+import { useEffect } from "react";
 import { useProgress } from "@/contexts/ProgressContext";
 import { modules } from "@/lib/courseData";
 import { TrendingUp, CheckCircle, Circle, ChevronRight, LogOut, BookOpen, PlayCircle } from "lucide-react";
+import { toast } from "sonner";
 
 const TAG_COLORS: Record<string, string> = {
   Beginner: "bg-emerald-100 text-emerald-800",
@@ -17,7 +19,31 @@ const TAG_COLORS: Record<string, string> = {
 
 export default function CourseDashboard() {
   const [, navigate] = useLocation();
-  const { isComplete, progressPercent, completedModules, hasAccess, revokeAccess } = useProgress();
+  const search = useSearch();
+  const { isComplete, progressPercent, completedModules, hasAccess, accessLoading, grantAccess, revokeAccess } = useProgress();
+
+  // Handle successful payment redirect from Stripe
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get("payment") === "success") {
+      grantAccess();
+      toast.success("Payment successful! Welcome to the course.");
+      // Clean up the query param
+      window.history.replaceState({}, "", "/course");
+    }
+  }, [search]);
+
+  // Show loading while verifying access from server
+  if (accessLoading && !hasAccess) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "#FAFAF7" }}>
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-3" style={{ borderColor: "#C9A84C", borderTopColor: "transparent" }} />
+          <p className="text-sm" style={{ color: "#888" }}>Verifying access…</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!hasAccess) {
     navigate("/");

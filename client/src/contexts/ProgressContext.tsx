@@ -1,10 +1,12 @@
 // ============================================================
 // PROGRESS CONTEXT — RiskRight FX CFD Trading Course
-// Persists module completion state in localStorage
+// Persists module completion state and last-read page in localStorage
+// Course access is backed by Stripe payment (via tRPC) with localStorage cache
 // ============================================================
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { modules } from "@/lib/courseData";
+import { trpc } from "@/lib/trpc";
 
 interface ProgressContextType {
   completedModules: Set<number>;
@@ -12,13 +14,18 @@ interface ProgressContextType {
   isComplete: (moduleId: number) => boolean;
   progressPercent: number;
   hasAccess: boolean;
+  accessLoading: boolean;
   grantAccess: () => void;
   revokeAccess: () => void;
+  // Page resume
+  getLastPage: (moduleId: number) => number;
+  setLastPage: (moduleId: number, page: number) => void;
 }
 
 const ProgressContext = createContext<ProgressContextType | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
+  // ── Module completion ──
   const [completedModules, setCompletedModules] = useState<Set<number>>(() => {
     try {
       const stored = localStorage.getItem("rrf_completed_modules");
@@ -28,6 +35,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   });
 
+  // ── Last-read page per module: { [moduleId]: pageIndex } ──
+  const [lastPages, setLastPages] = useState<Record<number, number>>(() => {
+    try {
+      const stored = localStorage.getItem("rrf_last_pages");
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // ── Course access — backed by Stripe via tRPC, cached in localStorage ──
   const [hasAccess, setHasAccess] = useState<boolean>(() => {
     try {
       return localStorage.getItem("rrf_has_access") === "true";
@@ -36,12 +54,39 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   });
 
+  // Query the server to verify access (runs when user is logged in)
+  const { data: accessData, isLoading: accessLoading } = trpc.course.myAccess.useQuery(
+    undefined,
+    {
+      retry: false,
+      // Don't block the UI — use cached value while loading
+      staleTime: 1000 * 60 * 5, // 5 minutes
+    }
+  );
+
+  // Sync server access state to local state
+  useEffect(() => {
+    if (accessData !== undefined) {
+      if (accessData.hasAccess) {
+        setHasAccess(true);
+        localStorage.setItem("rrf_has_access", "true");
+      }
+      // Note: we don't revoke on false to avoid disrupting users mid-session
+    }
+  }, [accessData]);
+
+  // Persist completed modules
   useEffect(() => {
     localStorage.setItem(
       "rrf_completed_modules",
       JSON.stringify(Array.from(completedModules))
     );
   }, [completedModules]);
+
+  // Persist last pages
+  useEffect(() => {
+    localStorage.setItem("rrf_last_pages", JSON.stringify(lastPages));
+  }, [lastPages]);
 
   const toggleComplete = (moduleId: number) => {
     setCompletedModules((prev) => {
@@ -71,6 +116,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("rrf_has_access");
   };
 
+  const getLastPage = (moduleId: number): number => {
+    return lastPages[moduleId] ?? 0;
+  };
+
+  const setLastPage = (moduleId: number, page: number) => {
+    setLastPages((prev) => ({ ...prev, [moduleId]: page }));
+  };
+
   return (
     <ProgressContext.Provider
       value={{
@@ -79,8 +132,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         isComplete,
         progressPercent,
         hasAccess,
+        accessLoading,
         grantAccess,
         revokeAccess,
+        getLastPage,
+        setLastPage,
       }}
     >
       {children}

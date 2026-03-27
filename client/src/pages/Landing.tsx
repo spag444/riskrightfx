@@ -7,7 +7,9 @@
 import { useLocation } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
 import { modules, courseStats } from "@/lib/courseData";
-import { CheckCircle, BookOpen, TrendingUp, Shield, ChevronRight, Star, Lock } from "lucide-react";
+import { CheckCircle, BookOpen, TrendingUp, Shield, ChevronRight, Star, Lock, Loader2 } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const HERO_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_main-Hcq3xbNpXshZu4QJBD2iFd.webp";
 const MODULES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_modules-czxsJ5e7raxyrPBiEkyqA3.webp";
@@ -21,12 +23,27 @@ const TAG_COLORS: Record<string, string> = {
 
 export default function Landing() {
   const [, navigate] = useLocation();
-  const { hasAccess, grantAccess } = useProgress();
+  const { hasAccess } = useProgress();
+
+  const checkoutMutation = trpc.course.createCheckoutSession.useMutation({
+    onSuccess: (data) => {
+      if (data.url) {
+        toast.info("Redirecting to secure checkout…");
+        window.open(data.url, "_blank");
+      }
+    },
+    onError: (err) => {
+      // If not logged in, redirect to login first
+      if (err.message.includes("login") || err.message.includes("10001")) {
+        toast.info("Please log in to enroll.");
+      } else {
+        toast.error("Could not start checkout. Please try again.");
+      }
+    },
+  });
 
   const handleEnroll = () => {
-    // Demo: grant access immediately (in production, this would be behind a payment)
-    grantAccess();
-    navigate("/course");
+    checkoutMutation.mutate({ origin: window.location.origin });
   };
 
   const handleViewCourse = () => navigate("/course");
@@ -47,8 +64,9 @@ export default function Landing() {
               My Course
             </button>
           ) : (
-            <button onClick={handleEnroll}
-              className="btn-gold px-5 py-2 rounded text-xs font-bold uppercase tracking-widest">
+            <button onClick={handleEnroll} disabled={checkoutMutation.isPending}
+              className="btn-gold px-5 py-2 rounded text-xs font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-70">
+              {checkoutMutation.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
               Enroll Now
             </button>
           )}
@@ -88,8 +106,9 @@ export default function Landing() {
               </button>
             ) : (
               <>
-                <button onClick={handleEnroll}
-                  className="btn-gold px-10 py-4 rounded text-sm font-bold uppercase tracking-widest flex items-center gap-2">
+                <button onClick={handleEnroll} disabled={checkoutMutation.isPending}
+                  className="btn-gold px-10 py-4 rounded text-sm font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-70">
+                  {checkoutMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   Get Instant Access — $297 <ChevronRight className="w-4 h-4" />
                 </button>
                 <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>

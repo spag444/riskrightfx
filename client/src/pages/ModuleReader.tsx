@@ -8,6 +8,8 @@ import { useLocation, useParams } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
 import { getModuleBySlug, modules } from "@/lib/courseData";
 import { TrendingUp, ChevronLeft, ChevronRight, CheckCircle, Circle, BookOpen, PlayCircle } from "lucide-react";
+import ModuleQuiz from "@/components/ModuleQuiz";
+import { getQuizByModuleId } from "@/lib/quizData";
 
 const TAG_COLORS: Record<string, string> = {
   Beginner: "bg-emerald-100 text-emerald-800",
@@ -18,12 +20,18 @@ const TAG_COLORS: Record<string, string> = {
 export default function ModuleReader() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
-  const { isComplete, toggleComplete, hasAccess, progressPercent } = useProgress();
+  const { isComplete, toggleComplete, hasAccess, progressPercent, getLastPage, setLastPage } = useProgress();
   const [currentPage, setCurrentPage] = useState(0);
 
-  // Reset to page 0 when module changes
+  // Restore last-read page when module loads
   useEffect(() => {
-    setCurrentPage(0);
+    const mod = getModuleBySlug(params.slug);
+    if (mod) {
+      const saved = getLastPage(mod.id);
+      setCurrentPage(saved);
+    } else {
+      setCurrentPage(0);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [params.slug]);
 
@@ -49,6 +57,7 @@ export default function ModuleReader() {
 
   const goToPage = (idx: number) => {
     setCurrentPage(idx);
+    setLastPage(mod.id, idx);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -222,6 +231,27 @@ export default function ModuleReader() {
               </ul>
             </div>
           )}
+
+          {/* ── Module Quiz (last page only) ── */}
+          {isLastPage && (() => {
+            const quiz = getQuizByModuleId(mod.id);
+            return quiz ? (
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-0.5" style={{ background: "#C9A84C" }} />
+                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#C9A84C" }}>Knowledge Check</span>
+                  <div className="flex-1 h-0.5" style={{ background: "#E8E5DE" }} />
+                </div>
+                <ModuleQuiz
+                  quiz={quiz}
+                  moduleName={mod.title}
+                  onComplete={() => {
+                    if (!done) toggleComplete(mod.id);
+                  }}
+                />
+              </div>
+            ) : null;
+          })()}
 
           {/* ── Module Prev / Next Navigation ── */}
           <div className="grid grid-cols-2 gap-4 pt-8 border-t" style={{ borderColor: "#E8E5DE" }}>

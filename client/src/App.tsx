@@ -14,8 +14,8 @@ import Landing from "./pages/Landing";
 import CourseDashboard from "./pages/CourseDashboard";
 import ModuleReader from "./pages/ModuleReader";
 import NotFound from "./pages/NotFound";
-
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path="/" component={Landing} />
