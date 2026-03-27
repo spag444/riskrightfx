@@ -13,6 +13,7 @@ export interface Module {
   pages: number;
   content: string;
   keyPoints: string[];
+  videoUrl?: string;
 }
 
 export const modules: Module[] = [
@@ -23,6 +24,7 @@ export const modules: Module[] = [
     subtitle: "Introduction to Contracts for Difference",
     tag: "Beginner",
     pages: 6,
+    videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/module01_what_are_cfds_1a0e1bbf.mp4",
     content: `Welcome to the exciting world of CFD trading! Whether you're new to trading or looking to expand your skills, understanding Contracts for Difference (CFDs) is a crucial first step. CFDs are one of the most versatile financial instruments available, offering access to global markets with unique advantages and risks.
 
 A Contract for Difference (CFD) is a financial derivative that allows traders to speculate on the price movement of an asset without ever owning it. Essentially, you're trading on the difference in an asset's price between the moment you open your position (entry) and the moment you close it (exit). If the price moves in your favor, you profit. If it moves against you, you incur a loss.
@@ -123,6 +125,7 @@ Market session awareness is crucial for CFD traders. The London and New York ses
     subtitle: "The 12% Rule and protecting your capital",
     tag: "Intermediate",
     pages: 8,
+    videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/module07_risk_management_988b9a0a.mp4",
     content: `Risk management is the single most important skill in trading. Without it, even the best strategy will eventually blow your account. With it, you can survive losing streaks and live to trade another day.
 
 The foundation of risk management is position sizing. Never risk more than 1-2% of your trading account on a single trade. This is the golden rule. If you have a $10,000 account and risk 1% per trade, you can lose 50 consecutive trades before losing half your account. That gives you enormous room to learn and improve.
@@ -375,6 +378,7 @@ Volume analysis adds another dimension to pattern trading. A breakout accompanie
   {
     id: 17,
     slug: "smart-money-concepts",
+    videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/module17_smart_money_concepts_08aac286.mp4",
     title: "Smart Money Concepts",
     subtitle: "Understanding institutional order flow",
     tag: "Advanced",

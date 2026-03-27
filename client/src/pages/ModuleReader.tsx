@@ -95,6 +95,26 @@ export default function ModuleReader() {
             <div className="w-12 h-0.5 mt-4" style={{ background: "#C9A84C" }} />
           </div>
 
+          {/* ── Video Player ── */}
+          {mod.videoUrl && (
+            <div className="mb-10 rounded-xl overflow-hidden" style={{ border: "1px solid rgba(201,168,76,0.25)", background: "#0D0D1A" }}>
+              <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: "rgba(201,168,76,0.08)", borderBottom: "1px solid rgba(201,168,76,0.15)" }}>
+                <div className="w-2 h-2 rounded-full" style={{ background: "#C9A84C" }} />
+                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#C9A84C" }}>Module Video</span>
+              </div>
+              <video
+                key={mod.videoUrl}
+                controls
+                preload="metadata"
+                className="w-full block"
+                style={{ maxHeight: "420px", background: "#000" }}
+              >
+                <source src={mod.videoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          )}
+
           {/* ── Module Content ── */}
           <div className="prose prose-lg max-w-none mb-12">
             {mod.content.split("\n\n").map((paragraph, i) => (

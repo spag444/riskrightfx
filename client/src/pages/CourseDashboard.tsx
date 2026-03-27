@@ -7,7 +7,7 @@
 import { useLocation } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
 import { modules } from "@/lib/courseData";
-import { TrendingUp, CheckCircle, Circle, ChevronRight, LogOut, BookOpen } from "lucide-react";
+import { TrendingUp, CheckCircle, Circle, ChevronRight, LogOut, BookOpen, PlayCircle } from "lucide-react";
 
 const TAG_COLORS: Record<string, string> = {
   Beginner: "bg-emerald-100 text-emerald-800",
@@ -130,9 +130,18 @@ export default function CourseDashboard() {
                 </div>
                 <p className="text-xs leading-relaxed mb-3" style={{ color: "#888" }}>{mod.subtitle}</p>
                 <div className="flex items-center justify-between">
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${TAG_COLORS[mod.tag]}`}>
-                    {mod.tag}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${TAG_COLORS[mod.tag]}`}>
+                      {mod.tag}
+                    </span>
+                    {mod.videoUrl && (
+                      <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium"
+                        style={{ background: "rgba(201,168,76,0.12)", color: "#C9A84C" }}>
+                        <PlayCircle className="w-3 h-3" />
+                        Video
+                      </span>
+                    )}
+                  </div>
                   <ChevronRight className="w-4 h-4" style={{ color: "#CCC" }} />
                 </div>
               </div>
