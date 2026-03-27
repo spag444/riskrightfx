@@ -1,0 +1,179 @@
+// ============================================================
+// MODULE READER — RiskRight FX CFD Trading Course
+// Design: "Obsidian Gold" — clean editorial reading experience
+// Features: full content, key points, prev/next nav, mark complete
+// ============================================================
+
+import { useLocation, useParams } from "wouter";
+import { useProgress } from "@/contexts/ProgressContext";
+import { getModuleBySlug, modules } from "@/lib/courseData";
+import { TrendingUp, ChevronLeft, ChevronRight, CheckCircle, Circle, BookOpen } from "lucide-react";
+
+const TAG_COLORS: Record<string, string> = {
+  Beginner: "bg-emerald-100 text-emerald-800",
+  Intermediate: "bg-amber-100 text-amber-800",
+  Advanced: "bg-rose-100 text-rose-800",
+};
+
+export default function ModuleReader() {
+  const params = useParams<{ slug: string }>();
+  const [, navigate] = useLocation();
+  const { isComplete, toggleComplete, hasAccess, progressPercent } = useProgress();
+
+  if (!hasAccess) {
+    navigate("/");
+    return null;
+  }
+
+  const mod = getModuleBySlug(params.slug);
+  if (!mod) {
+    navigate("/course");
+    return null;
+  }
+
+  const currentIndex = modules.findIndex((m) => m.slug === mod.slug);
+  const prevModule = currentIndex > 0 ? modules[currentIndex - 1] : null;
+  const nextModule = currentIndex < modules.length - 1 ? modules[currentIndex + 1] : null;
+  const done = isComplete(mod.id);
+
+  return (
+    <div className="min-h-screen" style={{ background: "#FAFAF7", fontFamily: "'Source Sans 3', sans-serif" }}>
+      {/* ── Top Navigation ── */}
+      <nav className="sticky top-0 z-40 border-b"
+        style={{ background: "rgba(250,250,247,0.95)", backdropFilter: "blur(8px)", borderColor: "#E8E5DE" }}>
+        <div className="container flex items-center justify-between py-3 gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <button onClick={() => navigate("/course")}
+              className="flex items-center gap-1.5 text-xs flex-shrink-0"
+              style={{ color: "#888" }}>
+              <ChevronLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">All Modules</span>
+            </button>
+            <div className="w-px h-4 flex-shrink-0" style={{ background: "#DDD" }} />
+            <div className="flex items-center gap-2 min-w-0">
+              <TrendingUp className="w-4 h-4 flex-shrink-0" style={{ color: "#C9A84C" }} />
+              <span className="text-xs font-semibold truncate" style={{ color: "#1A1A2E" }}>
+                Module {String(mod.id).padStart(2, "0")}: {mod.title}
+              </span>
+            </div>
+          </div>
+          {/* Progress pill */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="hidden sm:flex items-center gap-2">
+              <div className="w-24 h-1.5 rounded-full overflow-hidden" style={{ background: "#E8E5DE" }}>
+                <div className="h-full rounded-full transition-all duration-500"
+                  style={{ width: `${progressPercent}%`, background: "#C9A84C" }} />
+              </div>
+              <span className="text-xs font-semibold" style={{ color: "#C9A84C" }}>{progressPercent}%</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div className="container py-10">
+        <div className="max-w-3xl mx-auto">
+          {/* ── Module Header ── */}
+          <div className="mb-10">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-5xl font-black leading-none" style={{ fontFamily: "'Playfair Display', serif", color: "#E8E5DE" }}>
+                {String(mod.id).padStart(2, "0")}
+              </span>
+              <div>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${TAG_COLORS[mod.tag]}`}>
+                  {mod.tag}
+                </span>
+                <div className="flex items-center gap-2 mt-1">
+                  <BookOpen className="w-3.5 h-3.5" style={{ color: "#AAA" }} />
+                  <span className="text-xs" style={{ color: "#AAA" }}>{mod.pages} pages</span>
+                </div>
+              </div>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#1A1A2E" }}>
+              {mod.title}
+            </h1>
+            <p className="text-lg" style={{ color: "#888" }}>{mod.subtitle}</p>
+            <div className="w-12 h-0.5 mt-4" style={{ background: "#C9A84C" }} />
+          </div>
+
+          {/* ── Module Content ── */}
+          <div className="prose prose-lg max-w-none mb-12">
+            {mod.content.split("\n\n").map((paragraph, i) => (
+              <p key={i} className="mb-5 leading-relaxed text-base" style={{ color: "#333", lineHeight: "1.85" }}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          {/* ── Key Points ── */}
+          <div className="mb-12 p-6 rounded-lg" style={{ background: "#1A1A2E", border: "1px solid rgba(201,168,76,0.2)" }}>
+            <h3 className="text-sm font-bold uppercase tracking-widest mb-5" style={{ color: "#C9A84C" }}>
+              Key Takeaways
+            </h3>
+            <ul className="space-y-3">
+              {mod.keyPoints.map((point, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                    style={{ background: "rgba(201,168,76,0.15)", border: "1px solid rgba(201,168,76,0.3)" }}>
+                    <span className="text-xs font-bold" style={{ color: "#C9A84C" }}>{i + 1}</span>
+                  </div>
+                  <span className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.8)" }}>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ── Mark Complete Button ── */}
+          <div className="flex justify-center mb-12">
+            <button
+              onClick={() => toggleComplete(mod.id)}
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-lg font-semibold text-sm transition-all duration-200"
+              style={done
+                ? { background: "rgba(201,168,76,0.1)", color: "#C9A84C", border: "1px solid rgba(201,168,76,0.4)" }
+                : { background: "#1A1A2E", color: "white", border: "1px solid transparent" }}>
+              {done
+                ? <><CheckCircle className="w-5 h-5" style={{ color: "#C9A84C" }} /> Module Complete</>
+                : <><Circle className="w-5 h-5" /> Mark as Complete</>}
+            </button>
+          </div>
+
+          {/* ── Prev / Next Navigation ── */}
+          <div className="grid grid-cols-2 gap-4 pt-8 border-t" style={{ borderColor: "#E8E5DE" }}>
+            {prevModule ? (
+              <button onClick={() => navigate(`/course/${prevModule.slug}`)}
+                className="flex items-center gap-3 p-4 rounded-lg text-left transition-all duration-200 hover:border-amber-300"
+                style={{ border: "1px solid #E8E5DE", background: "white" }}>
+                <ChevronLeft className="w-5 h-5 flex-shrink-0" style={{ color: "#C9A84C" }} />
+                <div className="min-w-0">
+                  <p className="text-xs mb-0.5" style={{ color: "#AAA" }}>Previous</p>
+                  <p className="text-sm font-semibold truncate" style={{ color: "#1A1A2E" }}>{prevModule.title}</p>
+                </div>
+              </button>
+            ) : <div />}
+
+            {nextModule ? (
+              <button onClick={() => navigate(`/course/${nextModule.slug}`)}
+                className="flex items-center justify-end gap-3 p-4 rounded-lg text-right transition-all duration-200 hover:border-amber-300"
+                style={{ border: "1px solid #E8E5DE", background: "white" }}>
+                <div className="min-w-0">
+                  <p className="text-xs mb-0.5" style={{ color: "#AAA" }}>Next</p>
+                  <p className="text-sm font-semibold truncate" style={{ color: "#1A1A2E" }}>{nextModule.title}</p>
+                </div>
+                <ChevronRight className="w-5 h-5 flex-shrink-0" style={{ color: "#C9A84C" }} />
+              </button>
+            ) : (
+              <button onClick={() => navigate("/course")}
+                className="flex items-center justify-end gap-3 p-4 rounded-lg text-right"
+                style={{ border: "1px solid rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.05)" }}>
+                <div>
+                  <p className="text-xs mb-0.5" style={{ color: "#AAA" }}>You've finished!</p>
+                  <p className="text-sm font-semibold" style={{ color: "#C9A84C" }}>Back to Dashboard</p>
+                </div>
+                <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: "#C9A84C" }} />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
