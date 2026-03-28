@@ -39,3 +39,20 @@
 - [x] Build visual slide viewer component in module reader (ChartSlideViewer with Chart/Video toggle)
 - [x] Generate narrated AI videos for Ichimoku (~75s) and Fibonacci (~85s) slides
 - [x] Embed videos into the app — Chart Analysis Slides section in Module 14 with toggle
+
+## Realism Upgrade (Round 6 — "Less AI, More Human")
+- [ ] Audit all AI-looking elements: videos, narration voice, course copy, UI design
+- [ ] Replace cinematic AI video style with realistic screen-recording / real-chart style
+- [ ] Regenerate sample video (Module 02) with new realistic approach for user review
+- [ ] Upgrade course copy to sound like a real trader, not AI-generated text
+- [ ] Polish module reader UI: remove any generic/template-looking elements
+- [ ] Confirm approach with user then scale to all remaining modules
+
+## New Modules Added (Round 7 — Curriculum Expansion)
+- [x] Module 22: Order Flow & Depth of Market (5 pages)
+- [x] Module 23: Multi-Asset Correlation & Intermarket Analysis (5 pages)
+- [x] Module 24: Advanced Risk & Portfolio Management (5 pages)
+- [x] Module 25: Trading News & Economic Events (5 pages)
+- [x] Module 26: Prop Firm Mastery (5 pages)
+- [x] Module 27: Building a Complete Trading System (5 pages)
+- [x] Updated courseStats: 27 modules, 150 pages, 52 hours

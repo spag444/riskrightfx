@@ -816,12 +816,360 @@ export const modules: Module[] = [
       "Use intermarket relationships to confirm your directional bias",
     ],
   },
+  {
+    id: 22,
+    slug: "order-flow-and-depth-of-market",
+    title: "Order Flow & Depth of Market",
+    subtitle: "Reading the invisible hand behind every price move",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "Why Price Moves",
+        body: `Most traders study charts. Professional traders study what creates charts — the actual flow of orders between buyers and sellers. Order flow analysis is the discipline of reading the real-time battle between supply and demand before it shows up as a completed candle on your chart.
+
+Every price move is caused by an imbalance between buy orders and sell orders. When more aggressive buyers enter the market than sellers, price rises. When sellers dominate, price falls. The chart is simply a historical record of this ongoing negotiation. Order flow lets you see the negotiation as it happens.
+
+This module covers the tools and techniques professional traders use to read order flow: the Depth of Market (DOM), the tape, volume delta, and footprint charts. These are the tools used by institutional traders, prop firm traders, and serious retail traders who want to understand markets at a deeper level than candlestick patterns alone.`,
+      },
+      {
+        title: "The Depth of Market (DOM)",
+        body: `The Depth of Market — also called the Order Book or Level 2 — shows you the pending buy and sell orders waiting to be filled at each price level. It is a real-time window into the supply and demand sitting just above and below the current price.
+
+The DOM displays two columns: bids (buyers waiting to buy below current price) and asks (sellers waiting to sell above current price). The size of these orders tells you where significant liquidity is concentrated. Large clusters of orders at a price level often act as support or resistance because price must absorb all that liquidity before it can move through.
+
+Key things to watch for: large iceberg orders that refresh as they are filled (indicating institutional activity), thin areas in the book where price may move quickly, and sudden pulling of large orders which can signal a false level. The DOM is most useful in liquid markets like index futures, major forex pairs, and gold.`,
+      },
+      {
+        title: "Volume Delta & Footprint Charts",
+        body: `Volume delta is the difference between buying volume and selling volume within a given candle. A positive delta means more aggressive buyers entered. A negative delta means sellers dominated. Delta divergence — when price moves up but delta is negative — is one of the most powerful signals in order flow analysis.
+
+Footprint charts show you the volume traded at each individual price level within a candle. Instead of a simple OHLC candle, a footprint shows exactly how many contracts traded at each price tick. This reveals where the real battle happened inside the candle.
+
+Key footprint patterns: absorption (large selling volume at a level but price doesn't fall — buyers are absorbing all the selling), exhaustion (volume drying up as a move extends), and high-volume nodes (price levels where enormous volume traded — these become significant support/resistance in future sessions).`,
+      },
+      {
+        title: "Reading the Tape",
+        body: `The tape — also called time and sales — is the real-time record of every executed trade: price, size, and direction. Before modern charting software, professional traders read the tape to understand market sentiment and institutional activity.
+
+Large prints appearing consistently on the bid indicate aggressive selling. Large prints on the ask indicate aggressive buying. When you see a series of large buy prints at a key support level, it suggests an institution is accumulating a position. When large sell prints appear at resistance, distribution may be occurring.
+
+The tape is most useful when combined with chart analysis. A bullish chart pattern becomes significantly more reliable when the tape shows aggressive buying at the breakout point. A bearish reversal pattern is confirmed when large sell orders appear as price tests resistance. The tape adds a dimension of real-time confirmation that no lagging indicator can provide.`,
+      },
+      {
+        title: "Applying Order Flow in Your Trading",
+        body: `Order flow analysis is not a standalone strategy — it is a confirmation and timing tool that layers on top of your existing technical analysis. The workflow is: identify the setup on the chart, then use order flow to time the entry with precision.
+
+For example: you identify a bullish setup at a key support level on the 1-hour chart. Instead of entering immediately, you drop to the DOM and watch. If you see large bid orders stacking at support and the tape showing aggressive buying, you enter. If the DOM shows thin bids and the tape shows selling, you wait or skip the trade.
+
+This approach dramatically improves your entry timing and reduces the frequency of being stopped out by normal market noise. Start by paper trading with the DOM visible until you can read it fluently without overthinking.`,
+      },
+    ],
+    keyPoints: [
+      "Order flow reveals the cause of price moves, not just the effect",
+      "The DOM shows pending liquidity — large orders create real support/resistance",
+      "Volume delta divergence is one of the most reliable order flow signals",
+      "Footprint charts show the battle inside each candle at the tick level",
+      "Use order flow to time entries on chart setups, not as a standalone strategy",
+    ],
+  },
+  {
+    id: 23,
+    slug: "multi-asset-correlation",
+    title: "Multi-Asset Correlation & Intermarket Analysis",
+    subtitle: "How global markets move together — and how to trade it",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "Markets Don't Move in Isolation",
+        body: `Every market you trade exists within a web of relationships with other markets. Gold and the US Dollar move inversely. Oil and the Canadian Dollar are positively correlated. US equities and the Japanese Yen have a strong inverse relationship. Understanding these correlations is not optional for a professional trader — it is foundational.
+
+Intermarket analysis is the study of these relationships. It was popularised by John Murphy, whose work demonstrated that bonds, stocks, commodities, and currencies all influence each other in predictable ways. A trader who only watches their own chart is missing the bigger picture that determines where price is actually going.
+
+This module teaches you the major intermarket relationships, how to use them to confirm your trades, and how to spot when correlations are breaking down — which itself is a powerful trading signal.`,
+      },
+      {
+        title: "The Four Major Asset Classes",
+        body: `The four major asset classes — currencies, bonds, equities, and commodities — are in constant dialogue with each other. Understanding the typical flow between them gives you a macro framework for every trade you take.
+
+The classic risk-on/risk-off framework is the foundation. In risk-on environments, money flows into equities, high-yield currencies (AUD, NZD, CAD), and commodities. Safe havens like the Japanese Yen, Swiss Franc, US Dollar, and gold are sold. In risk-off environments, the opposite occurs — money flees to safety.
+
+Bond yields are particularly important. Rising yields typically strengthen the currency of that country. Rising US yields tend to strengthen the Dollar, which pressures gold and emerging market currencies. Watching the US 10-year Treasury yield is one of the most important macro habits a CFD trader can develop.`,
+      },
+      {
+        title: "Key Correlations Every CFD Trader Must Know",
+        body: `Gold vs US Dollar: Strong inverse correlation. When the Dollar strengthens, gold typically falls. When the Dollar weakens, gold rises. This is because gold is priced in Dollars — a stronger Dollar makes gold more expensive for foreign buyers.
+
+Oil vs Canadian Dollar: Canada is one of the world's largest oil exporters. When oil prices rise, the CAD strengthens. When oil falls, CAD weakens. Trading USD/CAD with an eye on crude oil price action gives you a significant edge.
+
+US Equities vs Japanese Yen: The Yen is a classic safe-haven currency. When US stocks rise (risk-on), investors sell Yen and buy higher-yielding assets. When stocks fall sharply (risk-off), the Yen strengthens dramatically.
+
+AUD/USD vs Commodities: Australia is a major commodity exporter. The AUD is highly sensitive to iron ore, copper, and gold prices. A commodity supercycle is bullish for AUD.`,
+      },
+      {
+        title: "Using Correlations to Confirm Trades",
+        body: `Correlations are most valuable as confirmation tools. Before entering a trade, check whether the correlated market is supporting your directional bias.
+
+Example: You want to buy gold. Check the Dollar Index (DXY). If the DXY is showing weakness — breaking below support, making lower highs — this confirms your gold long. If the DXY is strengthening, your gold long is swimming against the current.
+
+Example: You want to sell USD/CAD. Check crude oil. If oil is breaking out to the upside, this strongly supports your CAD long. If oil is in a downtrend, reconsider.
+
+The key rule: never take a trade where the correlated market is strongly moving against you. A trade with correlated confirmation has a meaningfully higher probability of success than a trade taken in isolation.`,
+      },
+      {
+        title: "When Correlations Break Down",
+        body: `Correlations are not fixed laws — they are tendencies that hold most of the time but break down during unusual market conditions. Recognising when a correlation is breaking down is itself a powerful trading signal.
+
+When gold rises despite a strengthening Dollar, it typically signals extreme fear or a major geopolitical event driving safe-haven demand regardless of currency dynamics.
+
+When equities and bonds both fall simultaneously — which normally don't happen together — it signals a liquidity crisis where investors are forced to sell everything to raise cash. This was seen in March 2020 and during the 2022 rate shock.
+
+Track correlations over a rolling 20-day and 60-day window. When a historically strong correlation drops significantly, treat it as a warning signal requiring you to adjust your trading approach.`,
+      },
+    ],
+    keyPoints: [
+      "Every market exists within a web of intermarket relationships",
+      "The risk-on/risk-off framework governs global capital flows",
+      "Gold and the Dollar have a strong inverse correlation",
+      "Always check correlated markets before entering a trade",
+      "Correlation breakdowns are powerful signals of unusual market conditions",
+    ],
+  },
+  {
+    id: 24,
+    slug: "advanced-risk-and-portfolio-management",
+    title: "Advanced Risk & Portfolio Management",
+    subtitle: "Managing multiple positions and protecting your account at scale",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "Beyond the Single Trade",
+        body: `Most trading education focuses on managing risk on a single trade. But professional traders manage risk at the portfolio level — across multiple open positions, across different markets, and across different timeframes simultaneously.
+
+If you have three long positions in correlated markets — say, long EUR/USD, long GBP/USD, and long AUD/USD — you are not taking three separate risks. You are essentially taking one large directional bet against the Dollar. A single Dollar-strengthening event can hit all three positions at once.
+
+The shift from single-trade risk management to portfolio risk management is one of the most important transitions a developing trader makes.`,
+      },
+      {
+        title: "Correlation-Adjusted Position Sizing",
+        body: `When you hold multiple positions in correlated markets, you must adjust your position sizing to account for the combined risk. Treat correlated positions as a single position for risk calculation purposes.
+
+If your standard risk per trade is 1% of account, and you want to hold three correlated positions, each position should be sized at 0.33% — so your total correlated exposure remains at 1%. This prevents a single macro move from wiping out 3% of your account in one event.
+
+Conversely, when you hold positions in negatively correlated markets — for example, long gold and long Dollar — you have a natural hedge. The positions partially offset each other, which allows you to size each one slightly larger than you would in isolation.`,
+      },
+      {
+        title: "Drawdown Management at the Portfolio Level",
+        body: `Drawdown is inevitable. Every trader, no matter how skilled, experiences periods where multiple trades go wrong in sequence. The professional response to drawdown is not to trade harder — it is to trade smaller.
+
+Implement a tiered drawdown response system. At 5% drawdown from your account peak, reduce position size by 25%. At 10% drawdown, reduce by 50%. At 15% drawdown, stop trading entirely and review your strategy.
+
+The psychological pressure during drawdown is the greatest threat to your trading. When you are down 10%, the temptation to make it back by taking larger positions is overwhelming. This is how traders blow accounts. The tiered system removes the decision from your hands — it is a rule, not a choice.`,
+      },
+      {
+        title: "Scaling In and Scaling Out",
+        body: `Amateur traders enter and exit positions in a single transaction. Professional traders scale — they build positions gradually as the trade confirms, and they exit in stages to lock in profit while letting winners run.
+
+Scaling in: Enter with 50% of your intended position size at your initial entry point. If the trade moves in your favour and confirms your thesis, add the remaining 50% at the first pullback. This reduces your average entry risk and ensures you only build a full position in trades that are working.
+
+Scaling out: Take partial profit at your first target (typically 1:1 risk-reward), move your stop to breakeven on the remainder, then let the rest run to your full target. If you take 50% profit at 1R and let the rest run to 3R, your average exit is 2R — significantly better than holding all and exiting at 1R.`,
+      },
+      {
+        title: "The Professional Risk Framework",
+        body: `Bring everything together into a comprehensive risk framework that governs every trading decision you make. This is not a checklist — it is a system that runs automatically in the background of every trade.
+
+Your framework should define: maximum risk per trade (1-2% of account), maximum correlated exposure (treat correlated positions as one), maximum daily loss limit (stop trading for the day at -3%), maximum weekly loss limit (reduce size by 50% after -5% week), maximum drawdown before full review (-15% from peak).
+
+The traders who survive long-term are not the ones who make the most money in good periods — they are the ones who lose the least in bad periods. Capital preservation is the foundation of compounding. Protect the base, and the returns will follow.`,
+      },
+    ],
+    keyPoints: [
+      "Manage risk at the portfolio level, not just the single-trade level",
+      "Correlated positions must be sized as a single combined exposure",
+      "Implement a tiered drawdown response system before you need it",
+      "Scale in to build conviction, scale out to lock profit while letting winners run",
+      "Capital preservation is the foundation of long-term compounding",
+    ],
+  },
+  {
+    id: 25,
+    slug: "trading-the-news-and-economic-events",
+    title: "Trading News & Economic Events",
+    subtitle: "Turning high-impact data releases into structured opportunities",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "Why News Moves Markets",
+        body: `Financial markets are forward-looking. They are constantly pricing in expectations about the future — future growth, future inflation, future interest rates. When economic data is released, markets react not to the absolute number, but to the difference between the actual result and what was expected.
+
+This is the core principle of news trading: the market reaction is driven by the surprise factor. If the US Non-Farm Payrolls report is expected to show 200,000 new jobs and the actual figure comes in at 350,000, the Dollar will typically surge — not because 350,000 is a good number in absolute terms, but because it was 150,000 better than expected.
+
+Understanding this distinction transforms how you approach economic data. You are not trying to predict whether the economy is good or bad. You are trying to assess whether the data will surprise the market — and in which direction.`,
+      },
+      {
+        title: "The Economic Calendar — Your Trading Bible",
+        body: `The economic calendar lists every scheduled data release, central bank meeting, and major speech that can move markets. Serious traders review the calendar every morning before the session begins. It is non-negotiable.
+
+The most market-moving events for CFD traders are: Non-Farm Payrolls (first Friday of each month — massive Dollar volatility), Federal Reserve interest rate decisions (8 times per year), Consumer Price Index / inflation data (monthly — central bank policy driver), GDP releases (quarterly), and central bank speeches from the Fed Chair, ECB President, and Bank of England Governor.
+
+Colour-code your calendar by impact. Red events (high impact) require your full attention — either trade them actively or close positions before they release. Orange events (medium impact) are worth monitoring. Yellow events (low impact) can generally be ignored.`,
+      },
+      {
+        title: "The Straddle Strategy",
+        body: `The straddle is the most common news trading strategy. Place a buy stop above the current price and a sell stop below it before a major news release. Whichever direction price moves, one of your orders gets triggered.
+
+Setup: 15-30 minutes before the news release, identify the recent range. Place a buy stop 10-15 pips above the range high and a sell stop 10-15 pips below the range low. Set stop losses on both orders. When the news hits, price will typically break out sharply in one direction.
+
+Critical rule: immediately cancel the unfilled order once one side is triggered. If you leave both orders open, a sharp spike followed by a reversal can trigger both — leaving you with two losing positions. The straddle works best on NFP, Fed rate decisions, and major CPI releases.`,
+      },
+      {
+        title: "Trading the Reaction, Not the Release",
+        body: `Many experienced traders avoid the initial spike entirely and instead trade the reaction — the price action that develops in the 15-60 minutes after the news hits. This approach avoids the chaotic, spread-widening volatility of the first few seconds and trades the more structured move that follows.
+
+The reaction trade: wait for the initial spike to complete (usually within 2-3 minutes), identify the new support/resistance level established by the spike, then trade a pullback to that level. If NFP was strongly bullish and the Dollar spiked up, wait for a pullback to the breakout level and buy the retest.
+
+This approach is more consistent and less stressful than trying to catch the initial move. The spreads have normalised, the chart has established a clear structure, and you are trading with the confirmed direction rather than guessing.`,
+      },
+      {
+        title: "Risk Management Around News",
+        body: `News events are the most dangerous moments in trading. Spreads widen dramatically, slippage is common, and price can move hundreds of pips in seconds.
+
+Rule 1: Never hold a position through a high-impact news event unless you have deliberately chosen to trade it. If you are in a swing trade and NFP is tomorrow, either close the position or hedge it.
+
+Rule 2: Use wider stops during news trading. Normal stop distances are insufficient when spreads widen to 5-10 times their normal level.
+
+Rule 3: Reduce position size for news trades — typically 0.5% rather than your standard 1-2%.
+
+Rule 4: Define in advance which events you will and won't trade. Some traders only trade NFP and Fed decisions. Others avoid all news entirely. Write the rule in your trading plan and stick to it — emotional decisions in the heat of a news release are almost always wrong.`,
+      },
+    ],
+    keyPoints: [
+      "Markets react to the surprise factor, not the absolute value of economic data",
+      "Review the economic calendar every morning — it is non-negotiable",
+      "The straddle strategy captures the directional move regardless of which way it goes",
+      "Trading the reaction (15-60 minutes after) is more consistent than trading the spike",
+      "Never hold a position through high-impact news without a deliberate plan",
+    ],
+  },
+  {
+    id: 26,
+    slug: "prop-firm-mastery",
+    title: "Prop Firm Mastery",
+    subtitle: "How to pass challenges, get funded, and scale to six figures",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "The Prop Firm Opportunity",
+        body: `Proprietary trading firms have transformed the landscape for retail traders. For the first time in history, a trader with a proven strategy can access $100,000, $200,000, or even $1,000,000 in trading capital — and keep 80-90% of the profits.
+
+The model is straightforward: you pay a one-time challenge fee (typically $100-500 depending on account size), pass a two-phase evaluation that tests your trading discipline, and receive a funded account. From that point, you trade the firm's capital and receive a profit split — typically 80% to you, 20% to the firm.
+
+The top prop firms — FTMO, MyForexFunds, The Funded Trader, True Forex Funds — collectively fund thousands of traders every month. The best traders in these programs earn $10,000-$50,000 per month trading capital they never had to risk.`,
+      },
+      {
+        title: "Understanding the Challenge Rules",
+        body: `Every prop firm challenge has specific rules that you must follow precisely. Violating any of them — even accidentally — results in immediate failure.
+
+The standard rules across most firms: maximum daily drawdown (typically 5% — if you lose 5% in one day, the account is failed), maximum total drawdown (typically 10%), profit target for Phase 1 (typically 8-10%), profit target for Phase 2 (typically 5%), minimum trading days (typically 10 days), and restrictions on trading during major news events.
+
+The daily drawdown rule is the most common reason traders fail challenges. It resets every day at midnight server time. If you are down 3% on a day and take another trade that loses 2%, you are at 5% — failed. Many traders fail not because of bad strategy, but because they don't respect the daily drawdown limit.`,
+      },
+      {
+        title: "The Challenge Mindset",
+        body: `The biggest mistake traders make in prop firm challenges is treating them like a race. They see the profit target and try to hit it as fast as possible, taking oversized positions and ignoring their normal risk management. This is exactly backwards.
+
+The challenge is a test of discipline, not a test of how fast you can make money. The firms are looking for traders who can make 10% over 30 days while never violating the drawdown rules. Consistency and discipline are what they are paying for.
+
+Approach the challenge exactly as you would trade a live account. Use your normal position sizes (1-2% risk per trade). Follow your strategy rules without deviation. If you have a losing day, stop trading for the day — do not try to recover losses. The profit target will come naturally if you trade well.`,
+      },
+      {
+        title: "Scaling Your Funded Account",
+        body: `Once funded, the goal shifts from passing the challenge to building a sustainable, growing income stream. Most prop firms have scaling programs — if you consistently hit profit targets over 3-6 months, they increase your account size.
+
+The scaling path at a typical firm: start at $100,000 funded account, earn 10% profit over 3 months, account scaled to $200,000. Earn another 10%, scaled to $400,000. The best traders in these programs reach $1,000,000+ in funded capital within 12-18 months.
+
+The key to scaling is consistency over performance. A trader who makes 3-4% per month consistently will scale faster than a trader who makes 15% one month and loses 8% the next. The firms reward predictability — it tells them you have a genuine edge, not just luck.`,
+      },
+      {
+        title: "Building a Prop Trading Business",
+        body: `The most successful prop traders treat their funded accounts as a business, not a hobby. They have systems, processes, and metrics — just like any professional operation.
+
+Track your key metrics monthly: win rate, average risk-reward, profit factor, maximum drawdown, number of trading days. These numbers tell you whether your edge is intact or deteriorating.
+
+Build a prop trading income that is not dependent on any single firm. Having capital at 3-5 different firms protects you from any single firm's issues.
+
+The end goal is to use prop firm capital to build your own trading capital. Take a portion of your monthly prop firm earnings and deposit it into your own personal trading account. Over 2-3 years of consistent prop trading, you can build a personal account large enough to trade independently — at which point you keep 100% of the profits.`,
+      },
+    ],
+    keyPoints: [
+      "Prop firms let you trade $100K-$1M in capital for a small challenge fee",
+      "The daily drawdown rule is the most common reason traders fail challenges",
+      "Treat the challenge like a live account — discipline, not speed, wins",
+      "Scaling programs can grow your funded capital to $1M+ within 18 months",
+      "Diversify across 3-5 prop firms to build a resilient trading income",
+    ],
+  },
+  {
+    id: 27,
+    slug: "building-a-trading-system",
+    title: "Building a Complete Trading System",
+    subtitle: "From edge to execution — a systematic approach to consistent profits",
+    tag: "Advanced",
+    pages: [
+      {
+        title: "What Is a Trading System?",
+        body: `A trading strategy tells you when to enter and exit trades. A trading system is something far more comprehensive — it is the complete infrastructure that governs every aspect of your trading operation.
+
+Most traders have a strategy. Very few have a system. This distinction explains why most traders fail to achieve consistency even when they have a profitable strategy. Without a system, execution is inconsistent, risk management is emotional, and performance improvement is haphazard.
+
+A complete trading system has seven components: market selection, timeframe hierarchy, entry criteria, exit criteria, position sizing rules, trade management rules, and performance review process.`,
+      },
+      {
+        title: "Defining Your Edge",
+        body: `An edge is a statistical advantage — a set of conditions under which your trades win more than they lose, or win by enough to be profitable even with a sub-50% win rate. Without a defined edge, you are gambling. With a defined edge, you are running a business.
+
+Finding your edge requires honest backtesting. Take your strategy rules and apply them to at least 200 historical trades across different market conditions. Calculate your win rate, average winner, average loser, and profit factor. A profit factor above 1.5 indicates a genuine edge.
+
+Your edge must be specific and rule-based. "I buy when the market looks bullish" is not an edge. "I buy when price rejects a key support level with a bullish engulfing candle on the 4-hour chart, with RSI below 40 and the 50 EMA pointing upward" is an edge — it can be backtested, measured, and refined.`,
+      },
+      {
+        title: "Entry and Exit Rules",
+        body: `Your entry rules must answer three questions with complete precision: What market conditions must exist? What trigger signals the entry? What invalidates the setup?
+
+Example entry rules for a trend-following system: Market condition — price must be above the 200 EMA on the daily chart. Setup — price pulls back to the 50 EMA on the 4-hour chart. Trigger — a bullish pin bar or engulfing candle forms at the 50 EMA. Invalidation — if price closes below the 200 EMA on the daily, the trade is off.
+
+Your exit rules must be equally precise. Define your stop loss placement rule, your first take profit target, and your trailing stop rule for the remainder. Write these rules in plain language and test yourself: can you apply them mechanically without any subjective judgment?`,
+      },
+      {
+        title: "Backtesting and Forward Testing",
+        body: `Backtesting is the process of applying your trading rules to historical data to measure their performance. It is the only way to know whether your system has a genuine edge before risking real money.
+
+Manual backtesting process: open TradingView, go to the earliest point in your data, and scroll forward one candle at a time. When your entry conditions are met, record the trade. Continue scrolling to see how it plays out. Record every trade in a spreadsheet: date, instrument, direction, entry price, stop loss, take profit, result in R.
+
+After 200+ trades, calculate your statistics. Win rate, average R per trade, maximum consecutive losses, maximum drawdown. Forward test on demo for 1-3 months to confirm the edge holds in current market conditions before going live.`,
+      },
+      {
+        title: "System Maintenance and Evolution",
+        body: `Markets evolve. A trading system that worked perfectly in 2020 may underperform in 2024 if market conditions have structurally changed. System maintenance is the ongoing process of monitoring your edge and adapting when necessary.
+
+Review your system performance monthly. Compare your live trading statistics to your backtest baseline. If your win rate has dropped by more than 10 percentage points, or your profit factor has fallen below 1.2, investigate.
+
+The key is to distinguish between normal variance (expected losing streaks within a profitable system) and genuine edge deterioration (the system is no longer working). Normal variance requires patience. Edge deterioration requires adaptation. Always adapt your system based on data and structured analysis — never on emotion after a losing streak.`,
+      },
+    ],
+    keyPoints: [
+      "A trading system governs every aspect of your operation, not just entries and exits",
+      "Your edge must be specific and rule-based — vague strategies cannot be measured or improved",
+      "Backtest at least 200 trades before trading any system with real money",
+      "Forward test on demo for 1-3 months to confirm the edge holds in current conditions",
+      "Adapt your system based on data and structured analysis, never on emotion",
+    ],
+  },
 ];
 
 export const courseStats = {
-  totalModules: 19,
-  totalPages: 120,
-  totalHours: 40,
+  totalModules: 27,
+  totalPages: 150,
+  totalHours: 52,
   level: "Beginner to Advanced",
   instructor: "@riskrightfx",
   price: 297,
