@@ -82,7 +82,7 @@ export default function CourseDashboard() {
           <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#1A1A2E" }}>
             CFD Trading Course
           </h1>
-          <p className="text-sm mb-6" style={{ color: "#888" }}>by @riskrightfx · 19 Modules · Beginner to Advanced</p>
+          <p className="text-sm mb-6" style={{ color: "#888" }}>by @riskrightfx · {modules.length} Modules · Beginner to Advanced</p>
 
           {/* Progress bar */}
           <div className="max-w-xl">

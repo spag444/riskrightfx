@@ -100,7 +100,7 @@ export default function Landing() {
           </h1>
           <p className="animate-fade-up-delay-2 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
             style={{ color: "rgba(255,255,255,0.7)" }}>
-            A complete, structured 19-module curriculum covering everything from CFD fundamentals 
+            A complete, structured 27-module curriculum covering everything from CFD fundamentals 
             to Smart Money Concepts, Risk Management, and Trading Psychology.
           </p>
           <div className="animate-fade-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -137,9 +137,9 @@ export default function Landing() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-px"
               style={{ background: "rgba(201,168,76,0.2)", borderTop: "1px solid rgba(201,168,76,0.2)" }}>
               {[
-                { value: "19", label: "Modules" },
-                { value: "120", label: "Pages of Content" },
-                { value: "40+", label: "Hours of Learning" },
+                { value: "27", label: "Modules" },
+                { value: "150", label: "Pages of Content" },
+                { value: "52+", label: "Hours of Learning" },
                 { value: "100%", label: "Self-Paced" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center py-5 px-4"
@@ -204,7 +204,7 @@ export default function Landing() {
               The Full Curriculum
             </h2>
             <div className="w-16 h-0.5 mx-auto mb-6" style={{ background: "#C9A84C" }} />
-            <p style={{ color: "#666" }}>19 structured modules, building from fundamentals to advanced strategies.</p>
+            <p style={{ color: "#666" }}>27 structured modules, building from fundamentals to advanced strategies.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -280,7 +280,7 @@ export default function Landing() {
           </h2>
           <div className="w-16 h-0.5 mx-auto mb-6" style={{ background: "#C9A84C" }} />
           <p className="text-lg mb-10 max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.6)" }}>
-            One payment. Lifetime access. 19 modules covering everything from your first trade to advanced institutional strategies.
+            One payment. Lifetime access. 27 modules covering everything from your first trade to advanced institutional strategies.
           </p>
           <div className="flex flex-col items-center gap-4">
             {hasAccess ? (
