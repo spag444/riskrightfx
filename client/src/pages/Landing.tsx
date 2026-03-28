@@ -31,8 +31,9 @@ export default function Landing() {
   const checkoutMutation = trpc.course.createCheckoutSession.useMutation({
     onSuccess: (data) => {
       if (data.url) {
-        toast.info("Redirecting to secure checkout…");
-        window.open(data.url, "_blank");
+        // Use same-tab redirect — window.open() is blocked by mobile browsers
+        // when called from an async callback (not a direct user gesture)
+        window.location.href = data.url;
       }
     },
     onError: () => {

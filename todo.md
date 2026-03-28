@@ -20,3 +20,4 @@
 
 ## Bug Fixes
 - [x] Fix Stripe payment button not working / not visible in live app
+- [x] Fix Stripe checkout blocked on mobile (window.open popup blocked) — switch to same-tab redirect
