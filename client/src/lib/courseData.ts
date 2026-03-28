@@ -75,6 +75,7 @@ export const modules: Module[] = [
     title: "Platforms & Brokers",
     subtitle: "Choosing the right tools for your trading journey",
     tag: "Beginner",
+    videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/m02_final_34c40f9e.mp4",
     pages: [
       {
         title: "Choosing Your Broker",
