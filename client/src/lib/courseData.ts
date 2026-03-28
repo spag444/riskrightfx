@@ -9,6 +9,12 @@ export interface ModulePage {
   body: string;
 }
 
+export interface ChartSlide {
+  url: string;
+  caption: string;
+  videoUrl?: string;
+}
+
 export interface Module {
   id: number;
   slug: string;
@@ -18,6 +24,7 @@ export interface Module {
   pages: ModulePage[];
   keyPoints: string[];
   videoUrl?: string;
+  chartSlides?: ChartSlide[];
 }
 
 export const modules: Module[] = [
@@ -593,6 +600,18 @@ export const modules: Module[] = [
       "Harmonic patterns offer precise entry/stop/target levels",
       "Multi-timeframe confluence dramatically increases setup quality",
       "Volume confirms the conviction behind price moves",
+    ],
+    chartSlides: [
+      {
+        url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/slide_01_595d2068.png",
+        caption: "Ichimoku Indicator — Full component breakdown on a live Gold/USD 4H chart. Includes Conversion Line, Base Line, Lagging Span, and Kumo Cloud analysis.",
+        videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/ichimoku_final_4d37dab2.mp4",
+      },
+      {
+        url: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/slide_02_6a9cea33.png",
+        caption: "Understanding Fibonacci Retracements — Bullish and bearish retracement diagrams showing the 0.382, 0.5, 0.618 (Golden Ratio), 0.786, and 0.886 key levels.",
+        videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/fibonacci_final_90e0c6ee.mp4",
+      },
     ],
   },
   {

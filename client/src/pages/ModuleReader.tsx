@@ -10,6 +10,7 @@ import { getModuleBySlug, modules } from "@/lib/courseData";
 import { TrendingUp, ChevronLeft, ChevronRight, CheckCircle, Circle, BookOpen, PlayCircle } from "lucide-react";
 import ModuleQuiz from "@/components/ModuleQuiz";
 import { getQuizByModuleId } from "@/lib/quizData";
+import ChartSlideViewer from "@/components/ChartSlideViewer";
 
 const TAG_COLORS: Record<string, string> = {
   Beginner: "bg-emerald-100 text-emerald-800",
@@ -236,6 +237,11 @@ export default function ModuleReader() {
                 ))}
               </ul>
             </div>
+          )}
+
+          {/* ── Chart Analysis Slides (last page only, if module has them) ── */}
+          {isLastPage && mod.chartSlides && mod.chartSlides.length > 0 && (
+            <ChartSlideViewer slides={mod.chartSlides} />
           )}
 
           {/* ── Module Quiz (last page only) ── */}

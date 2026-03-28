@@ -26,3 +26,16 @@
 - [x] Free preview of Module 01 for all visitors (no login/payment required)
 - [x] Downloadable PDF completion certificate when all 19 modules are done
 - [x] Stripe sandbox claim reminder banner for course owner
+
+## New Features (Round 4)
+- [ ] Export all Canva slide images and embed into each module
+- [ ] Build slide viewer component in module reader
+- [ ] Generate narrated AI videos for all 19 modules
+- [ ] Embed all module videos into the course app
+
+## New Features (Round 5 — Separate Course Slides)
+- [x] Export separate Canva "Course Slides" design (DAGp9R7bres) as PNG images
+- [x] Upload slide images to CDN and map to course modules (Module 14: Ichimoku + Fibonacci)
+- [x] Build visual slide viewer component in module reader (ChartSlideViewer with Chart/Video toggle)
+- [x] Generate narrated AI videos for Ichimoku (~75s) and Fibonacci (~85s) slides
+- [x] Embed videos into the app — Chart Analysis Slides section in Module 14 with toggle
