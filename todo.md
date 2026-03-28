@@ -56,3 +56,27 @@
 - [x] Module 26: Prop Firm Mastery (5 pages)
 - [x] Module 27: Building a Complete Trading System (5 pages)
 - [x] Updated courseStats: 27 modules, 150 pages, 52 hours
+
+## Premium Brand Upgrade (Round 8 — $997 Course Level)
+
+### Landing Page
+- [x] Add instructor bio section with photo placeholder, credentials, and track record
+- [x] Add social proof bar (student count, success rate, platform rating)
+- [x] Add detailed testimonials section (3 featured + grid of short quotes)
+- [x] Add "What's Inside" breakdown with icons and value stacking
+- [x] Add 30-day money-back guarantee section with trust badge
+- [x] Upgrade pricing block: show value stack, crossed-out price, urgency element
+- [x] Add FAQ section addressing common objections
+
+### Course Platform
+- [x] Upgrade module reader: add sidebar navigation for all modules
+- [x] Add estimated read time per page
+- [x] Add note-taking panel in module reader
+- [x] Add module completion celebration animation
+- [x] Upgrade certificate design to premium branded PDF (27 modules, updated copy)
+
+### Premium Features
+- [x] Add end-of-module quiz system for all 27 modules
+- [x] Update price to $997 full / $497 launch in products.ts and landing page
+- [x] Update CourseDashboard with stats bar, level progress rings, and filter tabs
+- [x] Update CertificateBanner and certificate PDF copy to 27 modules

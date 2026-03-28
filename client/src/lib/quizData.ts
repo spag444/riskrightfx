@@ -501,6 +501,294 @@ export const quizzes: ModuleQuiz[] = [
       },
     ],
   },
+  // Module 20 — Harmonic Patterns
+  {
+    moduleId: 20,
+    questions: [
+      {
+        question: "What is the defining feature of a Gartley pattern?",
+        options: ["It always forms at market tops", "It uses specific Fibonacci ratios to define each leg", "It requires a gap in price", "It only works on daily charts"],
+        correctIndex: 1,
+        explanation: "Harmonic patterns like the Gartley are defined by precise Fibonacci ratios at each turning point (X, A, B, C, D), which is what distinguishes them from regular chart patterns.",
+      },
+      {
+        question: "What is the D-point in a harmonic pattern?",
+        options: ["The starting point of the pattern", "The highest point of the pattern", "The potential reversal zone where you enter the trade", "The stop loss level"],
+        correctIndex: 2,
+        explanation: "The D-point is the completion of the harmonic pattern and represents the Potential Reversal Zone (PRZ) — the area where you look for entry signals.",
+      },
+      {
+        question: "Which Fibonacci level defines the B-point retracement in a classic Gartley?",
+        options: ["0.382", "0.618", "0.786", "1.272"],
+        correctIndex: 1,
+        explanation: "In a Gartley pattern, the B-point retraces to the 0.618 Fibonacci level of the XA leg. This is one of the key ratios that defines the pattern.",
+      },
+      {
+        question: "Why are harmonic patterns considered high-probability setups?",
+        options: ["They never fail", "They combine geometric price structure with multiple Fibonacci confluences", "They are easy to spot", "They work best in trending markets only"],
+        correctIndex: 1,
+        explanation: "Harmonic patterns combine geometric symmetry with multiple Fibonacci confluences at the reversal zone, creating a high-probability setup with clearly defined risk.",
+      },
+      {
+        question: "Where should you place your stop loss on a harmonic trade?",
+        options: ["At the A-point", "At the X-point (beyond the pattern's origin)", "At the B-point", "50 pips above/below entry"],
+        correctIndex: 1,
+        explanation: "The stop loss is placed beyond the X-point. If price moves past X, the pattern is invalidated. This gives the trade room to breathe while defining maximum risk.",
+      },
+    ],
+  },
+  // Module 21 — Backtesting & Forward Testing
+  {
+    moduleId: 21,
+    questions: [
+      {
+        question: "What is the minimum number of trades recommended for a statistically valid backtest?",
+        options: ["10 trades", "50 trades", "100-200 trades", "500 trades"],
+        correctIndex: 2,
+        explanation: "A minimum of 100-200 trades is needed for statistical significance. Fewer trades means results could be due to luck rather than a genuine edge.",
+      },
+      {
+        question: "What is the purpose of forward testing after backtesting?",
+        options: ["To make money faster", "To validate the strategy on live unseen market data in real-time", "To replace the backtest", "To test on a different asset class"],
+        correctIndex: 1,
+        explanation: "Forward testing validates that the edge identified in backtesting holds up on live, unseen market data — confirming the strategy isn't just curve-fitted to historical data.",
+      },
+      {
+        question: "What does a win rate of 40% with a 2.5R average winner mean for your edge?",
+        options: ["The strategy is losing money", "The strategy is break-even", "The strategy has a positive expectancy", "The strategy needs more trades"],
+        correctIndex: 2,
+        explanation: "Expectancy = (Win Rate × Avg Win) - (Loss Rate × Avg Loss). At 40% win rate with 2.5R winners: (0.4 × 2.5) - (0.6 × 1) = 1.0 - 0.6 = +0.4R per trade. Positive expectancy.",
+      },
+      {
+        question: "What is curve-fitting in backtesting?",
+        options: ["Drawing trend lines on a chart", "Over-optimising a strategy to fit historical data so well it fails on new data", "Testing on multiple timeframes", "Adjusting position size"],
+        correctIndex: 1,
+        explanation: "Curve-fitting is when you over-optimise your strategy parameters to historical data. The strategy looks perfect in the backtest but fails in live trading because it was built around past noise, not a real edge.",
+      },
+      {
+        question: "What should you record in a trading journal?",
+        options: ["Only winning trades", "Entry price only", "Entry, exit, setup type, emotional state, and post-trade review", "Just the profit or loss"],
+        correctIndex: 2,
+        explanation: "A complete journal records entry/exit, setup type, emotional state, and post-trade review. This data lets you identify patterns in both your strategy performance and psychological tendencies.",
+      },
+    ],
+  },
+  // Module 22 — Order Flow & Depth of Market
+  {
+    moduleId: 22,
+    questions: [
+      {
+        question: "What does the Depth of Market (DOM) show?",
+        options: ["Historical price data", "Pending buy and sell orders at different price levels", "The trend direction", "Volume over time"],
+        correctIndex: 1,
+        explanation: "The DOM (also called the order book) shows all pending limit buy and sell orders stacked at different price levels, giving you visibility into where institutional orders are sitting.",
+      },
+      {
+        question: "What does a large cluster of buy orders below the current price indicate?",
+        options: ["Price will definitely fall to that level", "There is significant support at that level — institutions are defending it", "The market is about to reverse", "Volume is low"],
+        correctIndex: 1,
+        explanation: "A large cluster of buy orders below price represents institutional support. Price often bounces from these levels as the orders absorb selling pressure.",
+      },
+      {
+        question: "What is a footprint chart used for?",
+        options: ["Showing candlestick patterns", "Displaying buy and sell volume at each price level within a candle", "Tracking news events", "Drawing Fibonacci levels"],
+        correctIndex: 1,
+        explanation: "Footprint charts show the actual buy and sell volume transacted at each price level within a candle, revealing where aggressive buyers and sellers are active.",
+      },
+      {
+        question: "What does 'absorption' mean in order flow analysis?",
+        options: ["Price moving quickly through a level", "Large orders being filled without significant price movement, indicating institutional activity", "A gap in price", "Volume declining"],
+        correctIndex: 1,
+        explanation: "Absorption occurs when large sell orders are absorbed by even larger buy orders (or vice versa) without price moving much. This signals institutional accumulation or distribution.",
+      },
+      {
+        question: "Why is order flow analysis considered an edge over standard technical analysis?",
+        options: ["It is easier to learn", "It works on all timeframes", "It shows the actual transactions driving price, not just the result", "It removes all risk"],
+        correctIndex: 2,
+        explanation: "Standard technical analysis shows you the result of order flow (price). Order flow analysis shows you the actual buying and selling activity causing price to move — giving you earlier, more informed signals.",
+      },
+    ],
+  },
+  // Module 23 — Multi-Asset Correlation
+  {
+    moduleId: 23,
+    questions: [
+      {
+        question: "What is the typical relationship between Gold and the US Dollar?",
+        options: ["They move in the same direction", "They have no relationship", "They are inversely correlated — when Dollar strengthens, Gold typically falls", "Gold always leads the Dollar"],
+        correctIndex: 2,
+        explanation: "Gold is priced in US Dollars. When the Dollar strengthens, it takes fewer Dollars to buy Gold, so Gold prices fall. This inverse relationship is one of the most consistent in financial markets.",
+      },
+      {
+        question: "What does 'risk-on' sentiment mean for market behaviour?",
+        options: ["Investors move to safe-haven assets", "Investors buy higher-risk assets like equities and sell safe-havens like Yen and Gold", "Volatility increases dramatically", "The Dollar always strengthens"],
+        correctIndex: 1,
+        explanation: "Risk-on means investors are confident and willing to take risk. They buy equities, high-yield currencies, and commodities while selling safe-havens like the Japanese Yen, Swiss Franc, and Gold.",
+      },
+      {
+        question: "How should you use intermarket correlations in your trading?",
+        options: ["As the primary entry signal", "To replace technical analysis", "As confirmation — check correlated markets support your directional bias before entering", "Only for long-term investing"],
+        correctIndex: 2,
+        explanation: "Correlations are most powerful as confirmation tools. Before entering a trade, verify that correlated markets are supporting your bias. A trade with intermarket confirmation has higher probability.",
+      },
+      {
+        question: "What does it mean when a historically strong correlation breaks down?",
+        options: ["Nothing significant", "The data is wrong", "It signals unusual market conditions — often fear, a liquidity crisis, or a major macro shift", "You should double your position"],
+        correctIndex: 2,
+        explanation: "Correlation breakdowns are powerful signals. When Gold rises despite a strong Dollar, or bonds and stocks fall together, it indicates extreme market stress requiring you to adjust your approach.",
+      },
+      {
+        question: "Why is the Canadian Dollar sensitive to oil prices?",
+        options: ["Canada imports large amounts of oil", "Canada is one of the world's largest oil exporters — oil revenue drives the economy", "The Bank of Canada pegs the CAD to oil", "Oil is priced in CAD"],
+        correctIndex: 1,
+        explanation: "Canada is a major oil exporter. Rising oil prices increase Canadian export revenue, strengthening the economy and the CAD. Falling oil prices have the opposite effect, making USD/CAD a useful oil proxy trade.",
+      },
+    ],
+  },
+  // Module 24 — Advanced Risk & Portfolio Management
+  {
+    moduleId: 24,
+    questions: [
+      {
+        question: "If you hold three correlated long positions and your standard risk is 1% per trade, how should you size each?",
+        options: ["1% each — they are separate trades", "2% each to compensate for correlation", "0.33% each so total correlated exposure stays at 1%", "0.5% each"],
+        correctIndex: 2,
+        explanation: "Correlated positions must be treated as a single exposure. If your max risk is 1% and you hold three correlated positions, each should be 0.33% so total exposure remains at 1%.",
+      },
+      {
+        question: "At what drawdown level should you stop trading entirely for a full strategy review?",
+        options: ["5% from peak", "10% from peak", "15% from peak", "20% from peak"],
+        correctIndex: 2,
+        explanation: "A 15% drawdown from your account peak is the trigger for a full stop and strategy review. This prevents catastrophic losses and forces an objective assessment of what has gone wrong.",
+      },
+      {
+        question: "What is the benefit of scaling out of a trade?",
+        options: ["It reduces your win rate", "It locks in partial profit while letting the remainder run, improving average exit", "It increases your risk", "It is only for short-term traders"],
+        correctIndex: 1,
+        explanation: "Scaling out takes partial profit at an early target (securing gains) while letting the rest run to a larger target. This improves your average exit price and reduces the psychological pressure of watching an open profit.",
+      },
+      {
+        question: "What is the primary purpose of a tiered drawdown response system?",
+        options: ["To increase position size during losing streaks", "To remove emotional decision-making during drawdown by pre-defining your response", "To track profits", "To find new strategies"],
+        correctIndex: 1,
+        explanation: "A tiered drawdown system pre-defines your response at each drawdown level (e.g., reduce size at -5%, stop at -15%). This removes the emotional temptation to 'trade your way back' during losing periods.",
+      },
+      {
+        question: "Why is capital preservation considered more important than maximising returns?",
+        options: ["It isn't — returns are always the priority", "Because you can't compound from zero — protecting your base is the foundation of long-term growth", "Because regulators require it", "Because it reduces taxes"],
+        correctIndex: 1,
+        explanation: "Compounding only works if you preserve your capital base. A trader who loses 50% needs a 100% gain to recover. Protecting capital during bad periods allows compounding to work in your favour over time.",
+      },
+    ],
+  },
+  // Module 25 — Trading News & Economic Events
+  {
+    moduleId: 25,
+    questions: [
+      {
+        question: "What is the 'straddle strategy' for news trading?",
+        options: ["Going long before news", "Placing pending orders above and below price before a news release to catch the breakout in either direction", "Avoiding all news events", "Trading only after the news"],
+        correctIndex: 1,
+        explanation: "The straddle strategy places a buy stop above and a sell stop below the pre-news price range. Whichever order triggers first captures the initial breakout move, with the other order cancelled.",
+      },
+      {
+        question: "Why is trading the initial news spike often dangerous?",
+        options: ["The spread is always zero", "The initial spike is often a liquidity grab that reverses before the real move", "News events never cause large moves", "Brokers don't allow it"],
+        correctIndex: 1,
+        explanation: "The first 30-60 seconds after a major news release often sees a sharp spike that reverses — a liquidity grab before the real directional move. Trading the reaction (after the dust settles) is safer.",
+      },
+      {
+        question: "Which economic release typically causes the largest forex market moves?",
+        options: ["Housing starts", "Consumer confidence", "Non-Farm Payrolls (NFP)", "Retail sales"],
+        correctIndex: 2,
+        explanation: "Non-Farm Payrolls (NFP), released on the first Friday of each month, is the most impactful US economic release. It directly affects Fed policy expectations and can move USD pairs 100-200+ pips instantly.",
+      },
+      {
+        question: "What should you do with open positions before a high-impact news event?",
+        options: ["Always close them", "Always hold them", "Assess your risk — either close, reduce size, or widen stops depending on your exposure and conviction", "Add to them"],
+        correctIndex: 2,
+        explanation: "There is no single rule. Assess your open risk: if you have a large profit to protect, consider closing or reducing. If you have a small position with a tight stop, you might hold. The key is making a deliberate decision, not ignoring the event.",
+      },
+      {
+        question: "What is the 'buy the rumour, sell the news' phenomenon?",
+        options: ["Buying before news and selling after", "Price moves in anticipation of expected news, then reverses when the news confirms — because it was already priced in", "Trading only on rumours", "A strategy that always works"],
+        correctIndex: 1,
+        explanation: "Markets are forward-looking. If a rate hike is widely expected, the Dollar often rises in the days before the announcement. When the hike is confirmed, traders who bought in anticipation sell — causing a 'sell the news' reversal.",
+      },
+    ],
+  },
+  // Module 26 — Prop Firm Mastery
+  {
+    moduleId: 26,
+    questions: [
+      {
+        question: "What is the most common reason traders fail prop firm challenges?",
+        options: ["Using the wrong strategy", "Hitting the daily drawdown limit by revenge trading after a loss", "Trading too few days", "Not using enough leverage"],
+        correctIndex: 1,
+        explanation: "The daily drawdown limit is the most common challenge killer. After a loss, traders attempt to recover the same day, hit the daily limit, and fail. The correct response to a loss is to stop trading for the day.",
+      },
+      {
+        question: "What is the correct mindset for a prop firm challenge?",
+        options: ["Maximise profits as fast as possible", "Trade your normal strategy with strict risk management — treat it like a real funded account", "Take more risk because it's not your money", "Only trade when you're certain"],
+        correctIndex: 1,
+        explanation: "The challenge mindset should be identical to how you'd trade a real funded account. Treat the challenge capital as real money. Your job is to demonstrate disciplined, consistent trading — not to hit the profit target as fast as possible.",
+      },
+      {
+        question: "What does 'maximum overall drawdown' mean in a prop firm challenge?",
+        options: ["The maximum you can lose in a single trade", "The maximum your account can fall from its starting balance before you fail the challenge", "The daily loss limit", "The maximum leverage allowed"],
+        correctIndex: 1,
+        explanation: "The maximum overall drawdown (typically 10% for FTMO) is the maximum your account can fall from its initial balance. If you start with $100k and lose $10k total, you fail — regardless of daily performance.",
+      },
+      {
+        question: "How should you size positions during a prop firm challenge?",
+        options: ["Maximum size to hit the profit target faster", "Conservative sizing (0.5-1% risk per trade) to protect against the drawdown limits", "The same as your personal account regardless of size", "Random sizing based on conviction"],
+        correctIndex: 1,
+        explanation: "Conservative position sizing (0.5-1% risk per trade) is essential during a challenge. The goal is to stay within drawdown limits while accumulating consistent gains. Oversizing is the fastest way to fail.",
+      },
+      {
+        question: "What is a scaling plan in the context of prop firm trading?",
+        options: ["A plan to increase leverage", "A programme where the firm increases your funded account size as you demonstrate consistent profitability", "A way to trade multiple challenges simultaneously", "A risk management tool"],
+        correctIndex: 1,
+        explanation: "Scaling plans reward consistent performance with larger funded accounts. FTMO and similar firms will increase your allocation (e.g., from $100k to $200k) if you consistently hit profit targets without breaching risk rules.",
+      },
+    ],
+  },
+  // Module 27 — Building a Complete Trading System
+  {
+    moduleId: 27,
+    questions: [
+      {
+        question: "What is the difference between a trading strategy and a trading system?",
+        options: ["They are the same thing", "A strategy is a set of entry rules; a system includes entry, exit, risk management, review process, and psychological framework", "A system uses more indicators", "A strategy is for beginners"],
+        correctIndex: 1,
+        explanation: "A strategy tells you when to enter. A system governs everything: entry criteria, exit rules, position sizing, drawdown response, journaling, weekly review, and the psychological framework to execute consistently.",
+      },
+      {
+        question: "What is the first step in building a trading system?",
+        options: ["Choose your indicators", "Define your edge — the specific market condition where your strategy has a statistical advantage", "Open a live account", "Choose your broker"],
+        correctIndex: 1,
+        explanation: "Everything starts with defining your edge. What specific market condition gives you a statistical advantage? Without a clearly defined, testable edge, you don't have a system — you have a guess.",
+      },
+      {
+        question: "How do you know if your trading system has a genuine edge?",
+        options: ["It feels right", "It made money last week", "It shows positive expectancy over 100+ backtested trades with consistent results in forward testing", "A mentor told you it works"],
+        correctIndex: 2,
+        explanation: "A genuine edge is proven through 100+ backtested trades showing positive expectancy, then validated in forward testing on live unseen data. Feelings and recent results are not sufficient evidence.",
+      },
+      {
+        question: "Why is a weekly review process essential for a trading system?",
+        options: ["To find new strategies", "To identify patterns in your execution, refine your rules, and ensure you are improving over time", "To count your profits", "It isn't necessary if you have a good strategy"],
+        correctIndex: 1,
+        explanation: "Markets evolve and so do your psychological patterns. A weekly review identifies what's working, what isn't, and whether execution errors are creeping in. Without review, you can't improve systematically.",
+      },
+      {
+        question: "What does 'process over outcome' mean for a trading system?",
+        options: ["Focus only on profits", "Judge performance by whether you followed your system rules, not just by the trade result", "Ignore losing trades", "Change your system after every loss"],
+        correctIndex: 1,
+        explanation: "Individual trade outcomes contain randomness. A professional judges performance by execution quality — did you follow your rules? If yes, a losing trade is still a good trade. Consistent process execution leads to consistent results over time.",
+      },
+    ],
+  },
 ];
 
 export function getQuizByModuleId(moduleId: number): ModuleQuiz | undefined {

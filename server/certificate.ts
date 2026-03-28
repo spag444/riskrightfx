@@ -105,7 +105,7 @@ export async function generateCertificatePDF(studentName: string): Promise<Buffe
       .fontSize(11)
       .fillColor("rgba(255,255,255,0.6)")
       .font("Helvetica")
-      .text("has successfully completed all 19 modules of the", 0, 258, {
+      .text("has successfully completed all 27 modules of the", 0, 258, {
         align: "center",
         width: W,
         characterSpacing: 0.5,
@@ -115,14 +115,14 @@ export async function generateCertificatePDF(studentName: string): Promise<Buffe
       .fontSize(18)
       .fillColor("#FFFFFF")
       .font("Helvetica-Bold")
-      .text("CFD Trading Course: Zero to Pro", 0, 280, { align: "center", width: W });
+      .text("CFD Trading Mastery Course", 0, 280, { align: "center", width: W });
 
     doc
       .fontSize(10)
       .fillColor("rgba(255,255,255,0.4)")
       .font("Helvetica")
       .text(
-        "Covering CFD Fundamentals · Risk Management · Technical Analysis · Smart Money Concepts · Trading Psychology",
+        "CFD Fundamentals · Risk Management · Smart Money Concepts · Order Flow · Prop Firm Mastery · Trading Psychology",
         0,
         308,
         { align: "center", width: W, characterSpacing: 0.3 }

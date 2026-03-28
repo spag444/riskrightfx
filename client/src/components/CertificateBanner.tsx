@@ -1,5 +1,5 @@
 // ============================================================
-// CERTIFICATE BANNER — shown on CourseDashboard when all 19 modules are complete
+// CERTIFICATE BANNER — shown on CourseDashboard when all 27 modules are complete
 // ============================================================
 
 import { useState } from "react";
@@ -65,7 +65,7 @@ export default function CertificateBanner() {
             Congratulations — You Did It!
           </h3>
           <p className="text-sm mt-0.5" style={{ color: "rgba(255,255,255,0.5)" }}>
-            You've completed all 19 modules of the CFD Trading Course.
+            You've completed all 27 modules of the CFD Trading Mastery Course.
             Download your official certificate below.
           </p>
         </div>

@@ -3,12 +3,14 @@
 // ============================================================
 
 export const CFD_COURSE = {
-  name: "CFD Trading Course — Complete Curriculum",
+  name: "RiskRight FX — CFD Trading Mastery Course",
   description:
-    "19-module, 120-page complete CFD trading curriculum by @riskrightfx. " +
-    "Covers everything from CFD fundamentals to Smart Money Concepts, " +
-    "Risk Management, Trading Psychology, and Prop Firm strategies.",
-  // Stripe price in cents (USD)
-  amountCents: 29700, // $297.00
+    "27-module, 150-page complete CFD trading system by @riskrightfx. " +
+    "Covers CFD fundamentals, Smart Money Concepts, Risk Management, " +
+    "Trading Psychology, Order Flow, Intermarket Analysis, Prop Firm Mastery, " +
+    "and Building a Complete Trading System. Includes video lessons, quizzes, " +
+    "downloadable resources, and a completion certificate.",
+  // Stripe price in cents (USD) — Launch price $497 (full price $997)
+  amountCents: 49700, // $497.00
   currency: "usd",
 } as const;
