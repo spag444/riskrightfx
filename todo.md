@@ -21,3 +21,8 @@
 ## Bug Fixes
 - [x] Fix Stripe payment button not working / not visible in live app
 - [x] Fix Stripe checkout blocked on mobile (window.open popup blocked) — switch to same-tab redirect
+
+## New Features (Round 3)
+- [x] Free preview of Module 01 for all visitors (no login/payment required)
+- [x] Downloadable PDF completion certificate when all 19 modules are done
+- [x] Stripe sandbox claim reminder banner for course owner

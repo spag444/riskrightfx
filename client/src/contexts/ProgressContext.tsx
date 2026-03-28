@@ -8,6 +8,9 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 import { modules } from "@/lib/courseData";
 import { trpc } from "@/lib/trpc";
 
+// Module 01 is always free to preview
+export const FREE_PREVIEW_MODULE_ID = 1;
+
 interface ProgressContextType {
   completedModules: Set<number>;
   toggleComplete: (moduleId: number) => void;
@@ -17,6 +20,7 @@ interface ProgressContextType {
   accessLoading: boolean;
   grantAccess: () => void;
   revokeAccess: () => void;
+  canAccessModule: (moduleId: number) => boolean;
   // Page resume
   getLastPage: (moduleId: number) => number;
   setLastPage: (moduleId: number, page: number) => void;
@@ -102,6 +106,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const isComplete = (moduleId: number) => completedModules.has(moduleId);
 
+  // Module 01 is always accessible as a free preview; all others require payment
+  const canAccessModule = (moduleId: number) =>
+    moduleId === FREE_PREVIEW_MODULE_ID || hasAccess;
+
   const progressPercent = Math.round(
     (completedModules.size / modules.length) * 100
   );
@@ -135,6 +143,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         accessLoading,
         grantAccess,
         revokeAccess,
+        canAccessModule,
         getLastPage,
         setLastPage,
       }}

@@ -20,7 +20,7 @@ const TAG_COLORS: Record<string, string> = {
 export default function ModuleReader() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
-  const { isComplete, toggleComplete, hasAccess, progressPercent, getLastPage, setLastPage } = useProgress();
+  const { isComplete, toggleComplete, hasAccess, canAccessModule, progressPercent, getLastPage, setLastPage } = useProgress();
   const [currentPage, setCurrentPage] = useState(0);
 
   // Restore last-read page when module loads
@@ -35,12 +35,18 @@ export default function ModuleReader() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [params.slug]);
 
-  if (!hasAccess) {
+  const mod = getModuleBySlug(params.slug);
+
+  // Allow access if module is free preview OR user has paid
+  if (mod && !canAccessModule(mod.id)) {
     navigate("/");
     return null;
   }
 
-  const mod = getModuleBySlug(params.slug);
+  if (!mod && !hasAccess) {
+    navigate("/");
+    return null;
+  }
   if (!mod) {
     navigate("/course");
     return null;

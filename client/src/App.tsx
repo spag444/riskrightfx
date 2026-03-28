@@ -14,6 +14,7 @@ import Landing from "./pages/Landing";
 import CourseDashboard from "./pages/CourseDashboard";
 import ModuleReader from "./pages/ModuleReader";
 import NotFound from "./pages/NotFound";
+import OwnerStripeBanner from "./components/OwnerStripeBanner";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -34,6 +35,7 @@ export default function App() {
           <TooltipProvider>
             <Toaster />
             <Router />
+            <OwnerStripeBanner />
           </TooltipProvider>
         </ProgressProvider>
       </ThemeProvider>

@@ -121,9 +121,11 @@ export default function Landing() {
                   {!isAuthenticated ? "Sign In to Enroll — $297" : "Get Instant Access — $297"}
                   <ChevronRight className="w-4 h-4" />
                 </button>
-                <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-                  {!isAuthenticated ? "Sign in required · One-time payment" : "One-time payment · Lifetime access"}
-                </span>
+                <button onClick={() => navigate("/course/what-are-cfds")}
+                  className="px-6 py-3 rounded text-sm font-semibold flex items-center gap-2 transition-colors"
+                  style={{ color: "rgba(255,255,255,0.7)", border: "1px solid rgba(255,255,255,0.2)" }}>
+                  Preview Module 01 Free
+                </button>
               </>
             )}
           </div>

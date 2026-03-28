@@ -8,8 +8,9 @@ import { useLocation, useSearch } from "wouter";
 import { useEffect } from "react";
 import { useProgress } from "@/contexts/ProgressContext";
 import { modules } from "@/lib/courseData";
-import { TrendingUp, CheckCircle, Circle, ChevronRight, LogOut, BookOpen, PlayCircle } from "lucide-react";
+import { TrendingUp, CheckCircle, Circle, ChevronRight, LogOut, BookOpen, PlayCircle, Unlock } from "lucide-react";
 import { toast } from "sonner";
+import CertificateBanner from "@/components/CertificateBanner";
 
 const TAG_COLORS: Record<string, string> = {
   Beginner: "bg-emerald-100 text-emerald-800",
@@ -20,7 +21,7 @@ const TAG_COLORS: Record<string, string> = {
 export default function CourseDashboard() {
   const [, navigate] = useLocation();
   const search = useSearch();
-  const { isComplete, progressPercent, completedModules, hasAccess, accessLoading, grantAccess, revokeAccess } = useProgress();
+  const { isComplete, progressPercent, completedModules, hasAccess, accessLoading, grantAccess, revokeAccess, canAccessModule } = useProgress();
 
   // Handle successful payment redirect from Stripe
   useEffect(() => {
@@ -45,10 +46,8 @@ export default function CourseDashboard() {
     );
   }
 
-  if (!hasAccess) {
-    navigate("/");
-    return null;
-  }
+  // Allow visitors to reach the dashboard to see the free preview module
+  // Full access check is done at module-card level via canAccessModule()
 
   const completedCount = completedModules.size;
   const nextModule = modules.find((m) => !isComplete(m.id));
@@ -99,11 +98,14 @@ export default function CourseDashboard() {
               {completedCount === 0
                 ? "Start with Module 01 below"
                 : completedCount === modules.length
-                ? "🎉 Course Complete! Congratulations."
+                ? "All modules complete — download your certificate below!"
                 : `${modules.length - completedCount} modules remaining`}
             </p>
           </div>
         </div>
+
+        {/* ── Certificate Banner (shown when all modules complete) ── */}
+        {completedCount === modules.length && <CertificateBanner />}
 
         {/* ── Continue Banner ── */}
         {nextModule && (
@@ -132,11 +134,13 @@ export default function CourseDashboard() {
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
           {modules.map((mod) => {
             const done = isComplete(mod.id);
+            const isFreePreview = mod.id === 1 && !hasAccess;
+            const accessible = canAccessModule(mod.id);
             return (
               <div key={mod.id}
-                className="module-card rounded-lg bg-white p-5 cursor-pointer"
-                style={{ borderColor: done ? "#C9A84C" : "#E8E5DE", borderLeftWidth: done ? "3px" : "1px" }}
-                onClick={() => navigate(`/course/${mod.slug}`)}>
+                className={`module-card rounded-lg bg-white p-5 ${accessible ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
+                style={{ borderColor: done ? "#C9A84C" : isFreePreview ? "rgba(201,168,76,0.5)" : "#E8E5DE", borderLeftWidth: done || isFreePreview ? "3px" : "1px" }}
+                onClick={() => accessible && navigate(`/course/${mod.slug}`)}>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center gap-3">
                     <span className="text-xl font-black leading-none"
@@ -167,8 +171,15 @@ export default function CourseDashboard() {
                         Video
                       </span>
                     )}
+                    {isFreePreview && (
+                      <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium"
+                        style={{ background: "rgba(34,197,94,0.12)", color: "#16a34a" }}>
+                        <Unlock className="w-3 h-3" />
+                        Free Preview
+                      </span>
+                    )}
                   </div>
-                  <ChevronRight className="w-4 h-4" style={{ color: "#CCC" }} />
+                  <ChevronRight className="w-4 h-4" style={{ color: accessible ? "#CCC" : "#DDD" }} />
                 </div>
               </div>
             );
