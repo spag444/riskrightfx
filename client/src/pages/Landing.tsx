@@ -6,10 +6,12 @@
 
 import { useLocation } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { modules, courseStats } from "@/lib/courseData";
-import { CheckCircle, BookOpen, TrendingUp, Shield, ChevronRight, Star, Lock, Loader2 } from "lucide-react";
+import { CheckCircle, BookOpen, TrendingUp, Shield, ChevronRight, Star, Lock, Loader2, LogIn } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import { getLoginUrl } from "@/const";
 
 const HERO_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_main-Hcq3xbNpXshZu4QJBD2iFd.webp";
 const MODULES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_modules-czxsJ5e7raxyrPBiEkyqA3.webp";
@@ -24,6 +26,7 @@ const TAG_COLORS: Record<string, string> = {
 export default function Landing() {
   const [, navigate] = useLocation();
   const { hasAccess } = useProgress();
+  const { isAuthenticated, loading: authLoading } = useAuth();
 
   const checkoutMutation = trpc.course.createCheckoutSession.useMutation({
     onSuccess: (data) => {
@@ -32,17 +35,18 @@ export default function Landing() {
         window.open(data.url, "_blank");
       }
     },
-    onError: (err) => {
-      // If not logged in, redirect to login first
-      if (err.message.includes("login") || err.message.includes("10001")) {
-        toast.info("Please log in to enroll.");
-      } else {
-        toast.error("Could not start checkout. Please try again.");
-      }
+    onError: () => {
+      toast.error("Could not start checkout. Please try again.");
     },
   });
 
   const handleEnroll = () => {
+    if (!isAuthenticated) {
+      // Redirect to login, then return to this page
+      const loginUrl = getLoginUrl();
+      window.location.href = loginUrl;
+      return;
+    }
     checkoutMutation.mutate({ origin: window.location.origin });
   };
 
@@ -106,13 +110,18 @@ export default function Landing() {
               </button>
             ) : (
               <>
-                <button onClick={handleEnroll} disabled={checkoutMutation.isPending}
+                <button onClick={handleEnroll} disabled={checkoutMutation.isPending || authLoading}
                   className="btn-gold px-10 py-4 rounded text-sm font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-70">
-                  {checkoutMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-                  Get Instant Access — $297 <ChevronRight className="w-4 h-4" />
+                  {checkoutMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : !isAuthenticated ? (
+                    <LogIn className="w-4 h-4" />
+                  ) : null}
+                  {!isAuthenticated ? "Sign In to Enroll — $297" : "Get Instant Access — $297"}
+                  <ChevronRight className="w-4 h-4" />
                 </button>
                 <span className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-                  One-time payment · Lifetime access
+                  {!isAuthenticated ? "Sign in required · One-time payment" : "One-time payment · Lifetime access"}
                 </span>
               </>
             )}
@@ -278,9 +287,10 @@ export default function Landing() {
               </button>
             ) : (
               <>
-                <button onClick={handleEnroll}
-                  className="btn-gold px-12 py-5 rounded text-sm font-bold uppercase tracking-widest">
-                  Enroll Now — $297
+                <button onClick={handleEnroll} disabled={checkoutMutation.isPending || authLoading}
+                  className="btn-gold px-12 py-5 rounded text-sm font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-70">
+                  {checkoutMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : !isAuthenticated ? <LogIn className="w-4 h-4" /> : null}
+                  {!isAuthenticated ? "Sign In to Enroll — $297" : "Enroll Now — $297"}
                 </button>
                 <div className="flex items-center gap-6 text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
                   {["Lifetime Access", "Instant Download", "Mobile Friendly"].map((f) => (

@@ -17,3 +17,6 @@
   - [x] Success page after payment grants course access
 - [x] Progress resume — save last page per module in localStorage
 - [x] Module quizzes — 3-5 questions per module after final page
+
+## Bug Fixes
+- [x] Fix Stripe payment button not working / not visible in live app
