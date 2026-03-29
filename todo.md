@@ -27,11 +27,11 @@
 - [x] Downloadable PDF completion certificate when all 19 modules are done
 - [x] Stripe sandbox claim reminder banner for course owner
 
-## New Features (Round 4)
-- [ ] Export all Canva slide images and embed into each module
-- [ ] Build slide viewer component in module reader
-- [ ] Generate narrated AI videos for all 19 modules
-- [ ] Embed all module videos into the course app
+## New Features (Round 4) — Superseded by Round 5 + Round 6 approach
+- [x] Export all Canva slide images and embed into each module (done in Round 5 for Ichimoku/Fibonacci)
+- [x] Build slide viewer component in module reader (ChartSlideViewer built in Round 5)
+- [ ] Generate narrated AI videos for all remaining modules (in progress — hybrid style, Round 6)
+- [x] Embed all module videos into the course app (Modules 01, 02, 07, 17 done)
 
 ## New Features (Round 5 — Separate Course Slides)
 - [x] Export separate Canva "Course Slides" design (DAGp9R7bres) as PNG images

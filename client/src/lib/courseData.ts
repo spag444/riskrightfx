@@ -112,6 +112,7 @@ export const modules: Module[] = [
     title: "Setting Up to Trade",
     subtitle: "Your workspace, charts, and first trade setup",
     tag: "Beginner",
+    videoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/m03_final_f3b3141b.mp4",
     pages: [
       {
         title: "Your Trading Workspace",
