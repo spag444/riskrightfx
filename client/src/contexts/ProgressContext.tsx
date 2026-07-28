@@ -7,6 +7,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { modules } from "@/lib/courseData";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/hooks/useAuth";
 
 // Module 01 is always free to preview
 export const FREE_PREVIEW_MODULE_ID = 1;
@@ -59,9 +60,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   });
 
   // Query the server to verify access (runs when user is logged in)
+  const { isSignedIn } = useAuth();
   const { data: accessData, isLoading: accessLoading } = trpc.course.myAccess.useQuery(
     undefined,
     {
+      // Protected procedure — pointless (and noisy) to call while signed out.
+      enabled: isSignedIn,
       retry: false,
       // Don't block the UI — use cached value while loading
       staleTime: 1000 * 60 * 5, // 5 minutes

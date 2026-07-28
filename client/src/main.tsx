@@ -19,6 +19,11 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   if (!isUnauthorized) return;
 
+  // Already on an auth page — redirecting again would loop, because the
+  // providers that issue protected queries wrap these routes too.
+  const path = window.location.pathname;
+  if (path.startsWith("/sign-in") || path.startsWith("/sign-up")) return;
+
   window.location.href = "/sign-in";
 };
 
