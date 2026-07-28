@@ -5,7 +5,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useParams } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
-import { getModuleBySlug, modules } from "@/lib/courseData";
+import { getModuleBySlug, modules, getModuleNumber } from "@/lib/courseData";
 import {
   TrendingUp, ChevronLeft, ChevronRight, CheckCircle, Circle,
   BookOpen, PlayCircle, Menu, X, Clock, StickyNote, ChevronDown,
@@ -134,7 +134,7 @@ export default function ModuleReader() {
             <div className="flex items-center gap-2 min-w-0">
               <TrendingUp className="w-4 h-4 flex-shrink-0" style={{ color: "#C9A84C" }} />
               <span className="text-xs font-semibold truncate" style={{ color: "#1A1A2E" }}>
-                {String(mod.id).padStart(2, "0")} — {mod.title}
+                {String(getModuleNumber(mod.id)).padStart(2, "0")} — {mod.title}
               </span>
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function ModuleReader() {
                       : !accessible
                         ? <Lock className="w-3 h-3" style={{ color: "#CCC" }} />
                         : <span className="text-xs font-bold" style={{ color: isCurrent ? "#C9A84C" : "#AAA" }}>
-                            {String(m.id).padStart(2, "0")}
+                            {String(getModuleNumber(m.id)).padStart(2, "0")}
                           </span>}
                   </div>
                   <span className="text-xs leading-tight flex-1 min-w-0 truncate"
@@ -233,7 +233,7 @@ export default function ModuleReader() {
                           ? <CheckCircle className="w-3.5 h-3.5" style={{ color: "#C9A84C" }} />
                           : !accessible
                             ? <Lock className="w-3 h-3" style={{ color: "#CCC" }} />
-                            : <span className="text-xs font-bold" style={{ color: isCurrent ? "#C9A84C" : "#AAA" }}>{String(m.id).padStart(2, "0")}</span>}
+                            : <span className="text-xs font-bold" style={{ color: isCurrent ? "#C9A84C" : "#AAA" }}>{String(getModuleNumber(m.id)).padStart(2, "0")}</span>}
                       </div>
                       <span className="text-sm leading-tight flex-1 min-w-0"
                         style={{ color: isCurrent ? "#1A1A2E" : "#888", fontWeight: isCurrent ? 600 : 400 }}>
@@ -255,7 +255,7 @@ export default function ModuleReader() {
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-5xl font-black leading-none" style={{ fontFamily: "'Playfair Display', serif", color: "#E8E5DE" }}>
-                  {String(mod.id).padStart(2, "0")}
+                  {String(getModuleNumber(mod.id)).padStart(2, "0")}
                 </span>
                 <div>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${TAG_COLORS[mod.tag]}`}>{mod.tag}</span>

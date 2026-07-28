@@ -2,14 +2,12 @@ import Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
-import { getSessionCookieOptions } from "./_core/cookies";
-import { systemRouter } from "./_core/systemRouter";
-import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { getSessionCookieOptions } from "./lib/cookies";
+import { systemRouter } from "./lib/systemRouter";
+import { protectedProcedure, publicProcedure, router } from "./lib/trpc";
 import { getDb } from "./db";
 import { users } from "../drizzle/schema";
 import { CFD_COURSE } from "./products";
-import { generateCertificatePDF } from "./certificate";
-import { storagePut } from "./storage";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
   apiVersion: "2026-03-25.dahlia",
@@ -75,31 +73,6 @@ export const appRouter = router({
       }),
   }),
 
-  certificate: router({
-    // Generate and return a signed download URL for the completion certificate
-    generate: protectedProcedure.mutation(async ({ ctx }) => {
-      // Verify the user has completed the course (has paid access)
-      const db = await getDb();
-      if (!db) throw new Error("Database unavailable");
-      const result = await db
-        .select({ hasCourseAccess: users.hasCourseAccess })
-        .from(users)
-        .where(eq(users.id, ctx.user.id))
-        .limit(1);
-      if (!result[0]?.hasCourseAccess) {
-        throw new Error("Course access required to generate certificate");
-      }
-
-      const studentName = ctx.user.name ?? "Student";
-      const pdfBuffer = await generateCertificatePDF(studentName);
-
-      // Upload to S3 with a user-specific key
-      const key = `certificates/user-${ctx.user.id}-cfd-certificate.pdf`;
-      const { url } = await storagePut(key, pdfBuffer, "application/pdf");
-
-      return { url, name: `${studentName.replace(/\s+/g, "_")}_CFD_Certificate.pdf` };
-    }),
-  }),
 });
 
 export type AppRouter = typeof appRouter;

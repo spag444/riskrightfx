@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import { AlertTriangle, X, ExternalLink } from "lucide-react";
-import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 
 const STRIPE_CLAIM_URL =
   "https://dashboard.stripe.com/claim_sandbox/YWNjdF8xVEZqN3JHWEJsMUY2bTNiLDE3NzUyNTkyNDEv100eW3bJ9SC";
@@ -13,7 +13,7 @@ const STRIPE_CLAIM_URL =
 const EXPIRY_DATE = "26 May 2026";
 
 export default function OwnerStripeBanner() {
-  const { user } = useAuth();
+  const { data: user } = trpc.auth.me.useQuery();
   const [dismissed, setDismissed] = useState(() => {
     try {
       return localStorage.getItem("rrf_stripe_banner_dismissed") === "true";

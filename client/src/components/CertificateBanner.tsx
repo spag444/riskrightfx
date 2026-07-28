@@ -1,37 +1,45 @@
 // ============================================================
-// CERTIFICATE BANNER — shown on CourseDashboard when all 27 modules are complete
+// CERTIFICATE BANNER — shown on CourseDashboard when all modules are complete
 // ============================================================
 
 import { useState } from "react";
 import { Award, Download, Loader2 } from "lucide-react";
-import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
 export default function CertificateBanner() {
   const [generating, setGenerating] = useState(false);
 
-  const certMutation = trpc.certificate.generate.useMutation({
-    onSuccess: (data) => {
-      setGenerating(false);
-      // Trigger browser download via a temporary anchor
+  const handleDownload = async () => {
+    setGenerating(true);
+    try {
+      const res = await fetch("/api/certificate", { credentials: "include" });
+      if (!res.ok) {
+        const { error } = await res.json().catch(() => ({ error: null }));
+        throw new Error(error ?? "Could not generate certificate. Please try again.");
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const filename =
+        res.headers.get("Content-Disposition")?.match(/filename="(.+)"/)?.[1] ??
+        "CFD_Certificate.pdf";
+
       const a = document.createElement("a");
-      a.href = data.url;
-      a.download = data.name;
-      a.target = "_blank";
+      a.href = url;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      toast.success("Your certificate is downloading!");
-    },
-    onError: (err) => {
-      setGenerating(false);
-      toast.error(err.message ?? "Could not generate certificate. Please try again.");
-    },
-  });
+      URL.revokeObjectURL(url);
 
-  const handleDownload = () => {
-    setGenerating(true);
-    certMutation.mutate();
+      toast.success("Your certificate is downloading!");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Could not generate certificate."
+      );
+    } finally {
+      setGenerating(false);
+    }
   };
 
   return (
