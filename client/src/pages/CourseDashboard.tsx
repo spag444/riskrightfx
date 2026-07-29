@@ -6,7 +6,7 @@
 import { useLocation, useSearch } from "wouter";
 import { useEffect, useState } from "react";
 import { useProgress } from "@/contexts/ProgressContext";
-import { modules } from "@/lib/courseData";
+import { modules, getModuleNumber } from "@/lib/courseData";
 import {
   TrendingUp, CheckCircle, Circle, ChevronRight, LogOut,
   BookOpen, PlayCircle, Unlock, Lock, Trophy, Flame, Target
@@ -140,7 +140,7 @@ export default function CourseDashboard() {
                   {completedCount === 0 ? "Start Here" : "Continue Learning"}
                 </p>
                 <p className="font-semibold text-white">
-                  Module {String(nextModule.id).padStart(2, "0")}: {nextModule.title}
+                  Module {String(getModuleNumber(nextModule.id)).padStart(2, "0")}: {nextModule.title}
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>{nextModule.subtitle}</p>
               </div>
@@ -221,7 +221,7 @@ export default function CourseDashboard() {
                           : !accessible
                             ? <Lock className="w-4 h-4" style={{ color: "#CCC" }} />
                             : <span className="text-sm font-black" style={{ fontFamily: "'Playfair Display', serif", color: "#CCC" }}>
-                                {String(mod.id).padStart(2, "0")}
+                                {String(getModuleNumber(mod.id)).padStart(2, "0")}
                               </span>}
                       </div>
                       <div className="min-w-0">

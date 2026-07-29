@@ -173,7 +173,7 @@ export async function generateCertificatePDF(studentName: string): Promise<Buffe
       .fontSize(7.5)
       .fillColor("rgba(255,255,255,0.2)")
       .font("Helvetica")
-      .text("riskfxcourse-hfu5eaqf.manus.space  ·  All rights reserved", 0, H - 50, {
+      .text("riskrightfx.com  ·  All rights reserved", 0, H - 50, {
         align: "center",
         width: W,
         characterSpacing: 1,

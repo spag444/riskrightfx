@@ -1,5 +1,6 @@
 // COURSE DATA — RiskRight FX CFD Trading Course
-// 19 modules extracted from Canva design (@riskrightfx)
+// 25 modules. Ordered by the master RiskRightFX curriculum (see masterId).
+// `id` is the stable storage key and is deliberately NOT sequential.
 // Design: "Obsidian Gold" — premium finance academy
 // Each module's content is split into pages[] matching the original Canva slide count
 // ============================================================
@@ -16,7 +17,14 @@ export interface ChartSlide {
 }
 
 export interface Module {
+  /** Stable internal key. Never renumber — student progress and notes are keyed on this. */
   id: number;
+  /** Position in the master RiskRightFX curriculum. Fractional values (e.g. 10.1)
+   *  are unnumbered Phase 2 sections that sit between numbered modules.
+   *  Undefined for masterclass-tier content. */
+  masterId?: number;
+  /** Which track this belongs to in the master curriculum. */
+  track: "core" | "masterclass";
   slug: string;
   title: string;
   subtitle: string;
@@ -30,6 +38,8 @@ export interface Module {
 export const modules: Module[] = [
   {
     id: 1,
+    masterId: 1,
+    track: "core",
     slug: "what-are-cfds",
     title: "What Are CFDs?",
     subtitle: "Introduction to Contracts for Difference",
@@ -71,6 +81,8 @@ export const modules: Module[] = [
   },
   {
     id: 2,
+    masterId: 2,
+    track: "core",
     slug: "platforms-and-brokers",
     title: "Platforms & Brokers",
     subtitle: "Choosing the right tools for your trading journey",
@@ -108,6 +120,8 @@ export const modules: Module[] = [
   },
   {
     id: 3,
+    masterId: 3,
+    track: "core",
     slug: "setting-up-to-trade",
     title: "Setting Up to Trade",
     subtitle: "Your workspace, charts, and first trade setup",
@@ -152,47 +166,9 @@ export const modules: Module[] = [
     ],
   },
   {
-    id: 6,
-    slug: "strategy-filters",
-    title: "Strategy Filters & Market Conditions",
-    subtitle: "Reading the market environment before every trade",
-    tag: "Intermediate",
-    pages: [
-      {
-        title: "Reading Market Conditions",
-        body: `Not all market conditions are created equal. One of the most important skills a trader can develop is the ability to identify when the market is favorable for their strategy and when to stay on the sidelines.\n\nMarket conditions generally fall into three categories: trending markets, ranging markets, and volatile/news-driven markets. Each requires a different approach, and applying the wrong strategy to the wrong condition is one of the most common causes of trading losses.`,
-      },
-      {
-        title: "Trending vs. Ranging Markets",
-        body: `In a trending market, price makes consistent higher highs and higher lows (uptrend) or lower highs and lower lows (downtrend). Trend-following strategies work best here. You want to trade in the direction of the trend and avoid counter-trend trades.\n\nIn a ranging market, price bounces between defined support and resistance levels. Mean-reversion strategies work best. You buy near support and sell near resistance. The key is identifying clear, well-tested levels. Trying to apply a trend-following strategy in a ranging market is a recipe for repeated stop-outs.`,
-      },
-      {
-        title: "Strategy Filters",
-        body: `Strategy filters help you avoid low-quality setups. Before entering any trade, run through your filter checklist: Is the trend clear? Is the risk-reward favorable (minimum 1:2)? Is there a catalyst or news event that could invalidate my setup? Am I trading at a key level or in the middle of nowhere?\n\nFilters are not about finding reasons not to trade — they're about ensuring every trade you take has the highest possible probability of success. A trader who takes 3 high-quality trades per week will consistently outperform one who takes 20 mediocre trades.`,
-      },
-      {
-        title: "Market Session Awareness",
-        body: `Market session awareness is crucial for CFD traders. The forex and CFD markets operate 24 hours a day, but not all hours are equal.\n\nThe London session (8am–5pm GMT) and New York session (1pm–10pm GMT) overlap for 4 hours (1pm–5pm GMT) and produce the highest volume and volatility. This overlap is the prime trading window for most CFD instruments. The Asian session (midnight–9am GMT) is generally quieter and better suited for range-based strategies.`,
-      },
-      {
-        title: "The Pre-Trade Checklist",
-        body: `A pre-trade checklist is your final quality filter before clicking the button. Every professional trader has one. It takes 60 seconds and prevents costly impulsive trades.\n\nYour checklist should include: Is this setup in my trading plan? Is the market condition right for my strategy? Is the risk-reward at least 1:2? Have I placed my stop loss at a logical level? Is there any high-impact news in the next 30 minutes? Am I in the right emotional state to trade? If any answer is "no," you don't take the trade.`,
-      },
-      {
-        title: "When to Stay Out",
-        body: `Knowing when NOT to trade is as important as knowing when to trade. Some of the best trading decisions are the ones you don't make.\n\nStay out of the market when: there's a major news event in the next hour, the market is in a choppy, directionless state, you've already hit your daily loss limit, you're feeling emotional (angry, overconfident, or fearful), or the setup doesn't clearly meet all your criteria. Cash is a position. Patience is a strategy. The market will always provide another opportunity.`,
-      },
-    ],
-    keyPoints: [
-      "Identify market condition before applying any strategy",
-      "Trend-following in trending markets, mean-reversion in ranges",
-      "Use a pre-trade checklist to filter out low-quality setups",
-      "Trade during high-volume sessions for better execution",
-      "When in doubt, stay out",
-    ],
-  },
-  {
     id: 7,
+    masterId: 4,
+    track: "core",
     slug: "risk-management",
     title: "Risk Management Essentials",
     subtitle: "The 12% Rule and protecting your capital",
@@ -241,7 +217,137 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: 28,
+    masterId: 5,
+    track: "core",
+    slug: "strategy-foundations",
+    title: "Strategy Foundations",
+    subtitle: "Building a lean, repeatable system you can actually execute",
+    tag: "Intermediate",
+    pages: [
+      {
+        title: "The Power of Simplicity",
+        body: `World-class traders do not rely on cluttered charts or flashy indicators. They master a small number of high-quality setups, repeat them with discipline, and let compounding do the heavy lifting.\n\nComplexity is usually a mask for insecurity. When you are unsure of your edge, the temptation is to add another indicator, another filter, another confirmation. Real edge comes from clarity, not complication. A strategy you can describe in five bullet points is a strategy you can actually follow at 7am on a Monday when the market is moving against you.`,
+      },
+      {
+        title: "Market Structure: Support & Resistance",
+        body: `Market structure is the skeleton of your system. No edge exists without it.\n\nSupport is a zone where buying pressure absorbs selling, often confirmed by rejection candles or a spike in volume. Resistance is the inverse, where sellers defend higher prices. The critical word is zone. Beginners draw lines; professionals draw areas, because price rarely respects a level to the pip.\n\nPlot your zones on the higher timeframe first, then drop down to execute. A zone that is visible on the 4H carries more weight than one you found on the 5-minute chart.`,
+      },
+      {
+        title: "Reading Trend Conditions",
+        body: `Three conditions cover almost everything the market does:\n\nUptrend — higher highs and higher lows. Look for pullback entries in the direction of the move.\n\nDowntrend — lower highs and lower lows. Look for rallies to sell into.\n\nRange — horizontal chop with no directional bias. This is where most accounts bleed out, because every breakout is a fakeout and every reversal is noise.\n\nNo trend, no trade. Staying out during chop is an active decision, not a failure to find a setup.`,
+      },
+      {
+        title: "Breakout Entries",
+        body: `A breakout entry is taken when price cleanly breaks a key zone and holds beyond it.\n\nYour checklist before taking one:\n\n1. The candle closes beyond the zone. A wick through it is not a break.\n2. Volume confirms the move. A breakout on thin volume is a trap waiting to spring.\n3. Price retests the broken zone and rejects from it. This is the highest-probability entry of the three conditions, and the one most traders are too impatient to wait for.\n\nEntering on the initial break rather than the retest is the single most common way traders turn a good setup into a loss.`,
+      },
+      {
+        title: "Reversal Entries",
+        body: `A reversal entry is taken when structure shifts and offers a counter-trend edge. Double tops and bottoms, engulfing candles, and pin bars at a well-tested zone are the classic signals.\n\nReversals are harder than breakouts and should carry stricter conditions. Only take them when you have trend confluence on the higher timeframe and a clean pattern at a level that has already been respected at least twice.\n\nIf you find yourself taking reversal trades because you missed the trend move, that is not a strategy. That is frustration wearing a strategy costume.`,
+      },
+      {
+        title: "Your 5-Point Strategy Checklist",
+        body: `Build a three to five point checklist that every trade must pass before you enter. Keep it short enough to hold in your head.\n\nA working example:\n\n1. Is price at a clean support or resistance zone?\n2. Is the trend clear on the higher timeframe?\n3. Are entry, stop loss and take profit defined before I click?\n4. Is the risk-reward at least 1:2?\n5. Is this trade triggered by my plan, or by how I feel right now?\n\nWrite yours down. A checklist you keep in your head is a checklist you will quietly edit under pressure.`,
+      },
+    ],
+    keyPoints: [
+      "Master a few setups rather than collecting many",
+      "Draw support and resistance as zones, not lines",
+      "No trend means no trade — chop is where accounts bleed",
+      "Wait for the retest rather than chasing the break",
+      "Reversal entries need stricter conditions than breakouts",
+      "A written checklist cannot be edited under pressure",
+    ],
+  },
+  {
+    id: 6,
+    masterId: 6,
+    track: "core",
+    slug: "strategy-filters",
+    title: "Strategy Filters & Market Conditions",
+    subtitle: "Reading the market environment before every trade",
+    tag: "Intermediate",
+    pages: [
+      {
+        title: "Reading Market Conditions",
+        body: `Not all market conditions are created equal. One of the most important skills a trader can develop is the ability to identify when the market is favorable for their strategy and when to stay on the sidelines.\n\nMarket conditions generally fall into three categories: trending markets, ranging markets, and volatile/news-driven markets. Each requires a different approach, and applying the wrong strategy to the wrong condition is one of the most common causes of trading losses.`,
+      },
+      {
+        title: "Trending vs. Ranging Markets",
+        body: `In a trending market, price makes consistent higher highs and higher lows (uptrend) or lower highs and lower lows (downtrend). Trend-following strategies work best here. You want to trade in the direction of the trend and avoid counter-trend trades.\n\nIn a ranging market, price bounces between defined support and resistance levels. Mean-reversion strategies work best. You buy near support and sell near resistance. The key is identifying clear, well-tested levels. Trying to apply a trend-following strategy in a ranging market is a recipe for repeated stop-outs.`,
+      },
+      {
+        title: "Strategy Filters",
+        body: `Strategy filters help you avoid low-quality setups. Before entering any trade, run through your filter checklist: Is the trend clear? Is the risk-reward favorable (minimum 1:2)? Is there a catalyst or news event that could invalidate my setup? Am I trading at a key level or in the middle of nowhere?\n\nFilters are not about finding reasons not to trade — they're about ensuring every trade you take has the highest possible probability of success. A trader who takes 3 high-quality trades per week will consistently outperform one who takes 20 mediocre trades.`,
+      },
+      {
+        title: "Market Session Awareness",
+        body: `Market session awareness is crucial for CFD traders. The forex and CFD markets operate 24 hours a day, but not all hours are equal.\n\nThe London session (8am–5pm GMT) and New York session (1pm–10pm GMT) overlap for 4 hours (1pm–5pm GMT) and produce the highest volume and volatility. This overlap is the prime trading window for most CFD instruments. The Asian session (midnight–9am GMT) is generally quieter and better suited for range-based strategies.`,
+      },
+      {
+        title: "The Pre-Trade Checklist",
+        body: `A pre-trade checklist is your final quality filter before clicking the button. Every professional trader has one. It takes 60 seconds and prevents costly impulsive trades.\n\nYour checklist should include: Is this setup in my trading plan? Is the market condition right for my strategy? Is the risk-reward at least 1:2? Have I placed my stop loss at a logical level? Is there any high-impact news in the next 30 minutes? Am I in the right emotional state to trade? If any answer is "no," you don't take the trade.`,
+      },
+      {
+        title: "When to Stay Out",
+        body: `Knowing when NOT to trade is as important as knowing when to trade. Some of the best trading decisions are the ones you don't make.\n\nStay out of the market when: there's a major news event in the next hour, the market is in a choppy, directionless state, you've already hit your daily loss limit, you're feeling emotional (angry, overconfident, or fearful), or the setup doesn't clearly meet all your criteria. Cash is a position. Patience is a strategy. The market will always provide another opportunity.`,
+      },
+    ],
+    keyPoints: [
+      "Identify market condition before applying any strategy",
+      "Trend-following in trending markets, mean-reversion in ranges",
+      "Use a pre-trade checklist to filter out low-quality setups",
+      "Trade during high-volume sessions for better execution",
+      "When in doubt, stay out",
+    ],
+  },
+  {
+    id: 29,
+    masterId: 7,
+    track: "core",
+    slug: "trade-management",
+    title: "Trade Management & Risk Tools",
+    subtitle: "What you do after entry decides the outcome",
+    tag: "Intermediate",
+    pages: [
+      {
+        title: "Why Trade Management Matters",
+        body: `Most traders obsess over entries. But it is how you manage risk after entering that defines long-term profitability.\n\nA solid entry with poor management gives back the edge you worked for. An average entry with great management survives, and survival is what lets a small edge compound into a real return.\n\nThis module covers the tools that sit between clicking buy and booking the result.`,
+      },
+      {
+        title: "Your Core Risk Tools",
+        body: `Four tools do most of the work:\n\nStop loss — your maximum risk on the trade. Non-negotiable, placed where your idea is invalidated rather than where the loss becomes uncomfortable.\n\nTake profit — the level that locks in the gain. Set with logic, at structure, not at a round number that feels satisfying.\n\nRisk-reward ratio — aim for 1:2 or better. At 1:2 you only need a 34% win rate to break even.\n\nPosition sizing — adjust lot size to fit your stop distance and your percentage risk. Size the trade to the stop, never the stop to the trade.\n\nWorked example: risking 20 dollars with a 20 pip stop means 0.10 lots, where one pip equals one dollar.`,
+      },
+      {
+        title: "Moving to Breakeven",
+        body: `When price moves roughly 1:1 in your favour, you can move your stop to your entry price. The trade is now risk-free.\n\nThe benefit is obvious: you have removed the possibility of a loss. The cost is less obvious. Moving to breakeven too early gets you stopped out of trades that would have run, because normal retracement now takes you out at zero instead of letting the move develop.\n\nUse it when volatility is high or when you are trading a setup you do not fully trust. Do not use it reflexively on every trade — a portfolio of breakeven exits is how a profitable system produces a flat month.`,
+      },
+      {
+        title: "Trailing Stops",
+        body: `A trailing stop moves your stop loss progressively as price advances, typically below each new higher low in an uptrend.\n\nThis protects accumulated profit while keeping you in the trend. It works best in strong momentum conditions where price is making clean, sustained moves.\n\nIt works badly in choppy conditions, where every minor pullback drags you out. Match the tool to the market condition, not to your mood.`,
+      },
+      {
+        title: "Partial Take Profits",
+        body: `Scaling out lets you reduce risk while staying in the trade.\n\nA common structure: close 50% of the position at 1:1, move the stop to breakeven, and let the remaining half run to 1:2 or trail it.\n\nThis balances confidence and caution. You bank something on every winner, which is psychologically easier to sustain, while keeping exposure to the occasional trade that runs much further than expected.\n\nThe trade-off is real: partials reduce your average win. If your edge depends on a small number of large winners, scaling out will quietly erode it. Backtest it before adopting it.`,
+      },
+      {
+        title: "Journaling Every Trade",
+        body: `Your journal is a performance mirror, not a logbook.\n\nRecord for every trade: the setup and a chart screenshot, your entry, stop and target, the result, and — the part most people skip — your emotional state. Were you clear or hesitant? Confident or reaching?\n\nThen the two questions that matter: what would you repeat, and what would you change?\n\nJournaling is compound interest for your mindset. The trades themselves teach you very little. The review is where the learning happens.`,
+      },
+    ],
+    keyPoints: [
+      "Management after entry matters more than entry precision",
+      "Size the trade to fit the stop, never the reverse",
+      "Breakeven removes risk but can cut winners short",
+      "Trailing stops suit momentum, not chop",
+      "Partials reduce variance but also reduce average win",
+      "Journal emotional state alongside the numbers",
+    ],
+  },
+  {
     id: 8,
+    masterId: 8,
+    track: "core",
     slug: "psychology-and-prop-firms",
     title: "Psychology & Prop Firms",
     subtitle: "The trader's mindset and funded account pathways",
@@ -286,6 +392,8 @@ export const modules: Module[] = [
   },
   {
     id: 9,
+    masterId: 9,
+    track: "core",
     slug: "backtesting-and-journaling",
     title: "Backtesting & Journaling",
     subtitle: "Validating your edge and tracking your growth",
@@ -326,6 +434,8 @@ export const modules: Module[] = [
   },
   {
     id: 10,
+    masterId: 10,
+    track: "core",
     slug: "trading-routine",
     title: "Building Your Trading Routine",
     subtitle: "Structure that creates consistent performance",
@@ -361,7 +471,107 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: 30,
+    masterId: 10.1,
+    track: "core",
+    slug: "clear-framework",
+    title: "The C.L.E.A.R. Trading Framework",
+    subtitle: "A repeatable, rules-based process for every trade",
+    tag: "Intermediate",
+    pages: [
+      {
+        title: "What Is the C.L.E.A.R. Framework?",
+        body: `You do not need complexity. You need clarity.\n\nThe C.L.E.A.R. Framework distils the trading process into five pillars that every trade must pass through. It is not a strategy in itself — it is the structure that turns whatever strategy you use into something repeatable.\n\nC — Confluence\nL — Level\nE — Entry Trigger\nA — Assessment of Risk\nR — Reward\n\nWork through them in order. If a trade fails at any pillar, there is no trade.`,
+      },
+      {
+        title: "C — Confluence",
+        body: `Confluence means multiple independent factors pointing the same way.\n\nTrend direction on the higher timeframe. A well-tested zone. A confirmation signal. When two or three align, probability shifts in your favour.\n\nOne reason to enter is a guess. Three reasons is a setup.\n\nThe discipline here is honesty about what counts as a reason. Drawing four indicators that all measure momentum is not confluence — it is the same reason counted four times.`,
+      },
+      {
+        title: "L — Level",
+        body: `Only trade from meaningful price levels.\n\nSupport, resistance, a clean breakout zone, or an area where price has previously shown genuine interest. If you cannot point to the level on a higher timeframe chart, it is not a level.\n\nThis single filter removes most bad trades. Entries taken in the middle of a range, with no structure nearby, have no natural stop placement and no logical target. You are guessing, and the market charges for guesses.`,
+      },
+      {
+        title: "E — Entry Trigger",
+        body: `A level tells you where. A trigger tells you when.\n\nUse a clear technical trigger: a candle pattern such as an engulfing or pin bar, a break and retest, or a volume spike confirming the move.\n\nNo guessing, and no anticipating. Price arriving at your level is not a trigger. Price arriving at your level and then doing something is a trigger.\n\nThis is where impatience does the most damage. The wait between arrival and confirmation is short, uncomfortable, and where most of your edge lives.`,
+      },
+      {
+        title: "A — Assessment of Risk",
+        body: `Before you enter, three numbers must already exist: your stop loss, your position size, and your percentage risk.\n\nNot after entry. Not once you see how it goes. Before.\n\nThe stop goes where your idea is invalidated. Position size is calculated from that stop distance and your risk percentage — typically 1 to 2% of the account.\n\nIf you cannot state all three out loud before clicking, you are not taking a trade. You are taking a position and hoping.`,
+      },
+      {
+        title: "R — Reward",
+        body: `Target a minimum of 1:2 reward to risk.\n\nSet your take profit with logic, not hope. It should sit at a structural level price can realistically reach, not at the number that would make the month look good.\n\nAt 1:2, a 34% win rate breaks even. At 1:3, you can be wrong twice as often as you are right and still grow the account. This is why reward-to-risk matters more than win rate, and why chasing a high win rate with tight targets and wide stops is the most reliable way to lose slowly.`,
+      },
+      {
+        title: "Why It Works",
+        body: `Most traders obsess over indicators or entries and ignore the full process. C.L.E.A.R. works because it balances technical strategy with disciplined execution.\n\nRun through it honestly and there is no second-guessing your entries, no hoping instead of planning, and no revenge trading — because a revenge trade cannot pass the A pillar.\n\nThe framework does not make you right more often. It makes you consistent, and consistency is what lets you find out whether your edge is real.\n\nYou learn to trade like a risk manager rather than a gambler.`,
+      },
+    ],
+    keyPoints: [
+      "Five pillars: Confluence, Level, Entry Trigger, Assessment of Risk, Reward",
+      "Failing any pillar means no trade",
+      "Confluence must be independent reasons, not the same reason repeated",
+      "Arrival at a level is not a trigger — confirmation is",
+      "Stop, size and risk percentage exist before entry, never after",
+      "Reward-to-risk matters more than win rate",
+    ],
+  },
+  {
+    id: 31,
+    masterId: 10.2,
+    track: "core",
+    slug: "build-your-own-strategy",
+    title: "Build Your Own Trading Strategy",
+    subtitle: "The five-part builder and your strategy worksheet",
+    tag: "Intermediate",
+    pages: [
+      {
+        title: "Why Build Rather Than Copy",
+        body: `Great traders do not follow strategies. They build them.\n\nMost traders either copy a setup from a video without understanding why it works, or jump between systems every time they hit a losing run. Both fail for the same reason: a strategy you did not build is a strategy you cannot troubleshoot.\n\nThis module walks through a five-part model for constructing something simple, testable, and matched to your psychology, your risk tolerance and your actual schedule.`,
+      },
+      {
+        title: "Step 1 — Market Condition",
+        body: `What type of market do you trade best?\n\nTrending — higher highs and higher lows, or the inverse.\nRanging — horizontal support and resistance.\nVolatile — wide candles, unpredictable moves.\nNews-driven — high-impact sessions and scheduled releases.\n\nBe honest rather than aspirational. Most traders perform well in one or two of these and lose money in the others. Knowing which is which is worth more than any indicator.`,
+      },
+      {
+        title: "Step 2 — Setup Type",
+        body: `What event are you actually waiting for?\n\nBreakout, retest, reversal, trend continuation, or liquidity sweep.\n\nPick one or two. A strategy that trades all five is not a strategy — it is a justification for taking whatever appears.\n\nThe narrower your setup definition, the easier it is to backtest, and the faster you will find out whether it has an edge.`,
+      },
+      {
+        title: "Step 3 — Entry Trigger",
+        body: `What specifically confirms the setup and puts you in?\n\nA candle pattern such as an engulfing or pin bar. A break of structure. A retest and rejection. Volume confirmation. A trendline touch.\n\nWrite your trigger as a sentence someone else could follow without asking you a question. If your rule needs interpretation, it will be interpreted generously on the days you want to trade and strictly on the days you do not.`,
+      },
+      {
+        title: "Step 4 — Risk Model",
+        body: `How do you size and protect every position?\n\nOptions include a fixed percentage per trade, an R-multiple system, an ATR-based stop, dynamic lot sizing from stop distance, or compliance with prop firm rules.\n\nDefine two things precisely: how you set your stop loss, and how you calculate position size from it.\n\nThis is the part of the strategy that determines whether you survive a losing streak. Every other component determines how well you do once you have survived it.`,
+      },
+      {
+        title: "Step 5 — Exit Logic",
+        body: `Where do you take profit or get out?\n\nA fixed 1:2 target. A trailing stop. Partial at 1R with the remainder to a level. A level-based or fixed-pip target.\n\nWrite the rule down before you need it. Exit decisions made live, with money on the screen, are made by a different and considerably worse version of you.`,
+      },
+      {
+        title: "Optional Filters & Limits",
+        body: `These are not required, but they are where most of the improvement comes from once the core strategy works.\n\nSession filter — only trade London, New York, or the overlap. Avoid low-liquidity periods.\n\nMaximum trades per day — one, two, or three. A hard cap prevents boredom trading.\n\nMarket types to avoid — tight consolidation, extreme news events, high volatility outside structure.\n\nMaximum loss limits — a daily cap, a weekly cap, and a pause rule that stops you after a set number of consecutive losses.`,
+      },
+      {
+        title: "Your Strategy Worksheet",
+        body: `Write your answers out in full. Not in your head — on paper or in a document you can return to.\n\n1. Market condition I trade:\n2. Setup type I wait for:\n3. My exact entry trigger:\n4. How I set my stop loss:\n5. How I calculate position size:\n6. My exit rule:\n7. Session filter:\n8. Maximum trades per day:\n9. Maximum daily loss:\n10. My pause rule:\n\nThis document is your strategy. Everything else is commentary. Review it monthly and change it only with evidence from your journal, never after a single bad trade.`,
+      },
+    ],
+    keyPoints: [
+      "A strategy you did not build is one you cannot troubleshoot",
+      "Be honest about which market conditions actually suit you",
+      "Narrow setup definitions are easier to test and validate",
+      "Write triggers so another person could follow them",
+      "The risk model determines survival; everything else determines returns",
+      "Change the strategy on evidence, not after one bad trade",
+    ],
+  },
+  {
     id: 11,
+    masterId: 11,
+    track: "core",
     slug: "live-trade-examples",
     title: "Live Trade Examples",
     subtitle: "Real setups, real decisions, real outcomes",
@@ -410,6 +620,8 @@ export const modules: Module[] = [
   },
   {
     id: 12,
+    masterId: 12,
+    track: "core",
     slug: "trading-plan",
     title: "Build Your Trading Plan",
     subtitle: "Your personal blueprint for consistent trading",
@@ -450,6 +662,8 @@ export const modules: Module[] = [
   },
   {
     id: 13,
+    masterId: 13,
+    track: "core",
     slug: "tools-of-the-trade",
     title: "Tools of the Trade",
     subtitle: "Professional resources every serious trader needs",
@@ -486,6 +700,8 @@ export const modules: Module[] = [
   },
   {
     id: 14,
+    masterId: 14,
+    track: "core",
     slug: "mastering-trade-reviews",
     title: "Mastering Trade Reviews",
     subtitle: "Experience is only the best teacher if you reflect on it",
@@ -522,6 +738,8 @@ export const modules: Module[] = [
   },
   {
     id: 15,
+    masterId: 15,
+    track: "core",
     slug: "risk-psychology-advanced",
     title: "Risk Psychology (Advanced)",
     subtitle: "The mental edge that separates professionals from amateurs",
@@ -562,6 +780,8 @@ export const modules: Module[] = [
   },
   {
     id: 16,
+    masterId: 16,
+    track: "core",
     slug: "advanced-technical-patterns",
     title: "Advanced Technical Patterns",
     subtitle: "Structure first. Patterns second.",
@@ -618,6 +838,8 @@ export const modules: Module[] = [
   },
   {
     id: 17,
+    masterId: 17,
+    track: "core",
     slug: "smart-money-concepts",
     title: "Smart Money Concepts",
     subtitle: "Understanding institutional order flow",
@@ -667,6 +889,8 @@ export const modules: Module[] = [
   },
   {
     id: 18,
+    masterId: 18,
+    track: "core",
     slug: "developing-trader-intuition",
     title: "Developing Trader Intuition",
     subtitle: "The edge beyond the edge",
@@ -703,6 +927,8 @@ export const modules: Module[] = [
   },
   {
     id: 19,
+    masterId: 19,
+    track: "core",
     slug: "data-driven-trader",
     title: "The Data-Driven Trader",
     subtitle: "Using statistics to optimize your performance",
@@ -743,6 +969,8 @@ export const modules: Module[] = [
   },
   {
     id: 20,
+    masterId: 20,
+    track: "core",
     slug: "trading-as-a-business",
     title: "Trading as a Business",
     subtitle: "Building a sustainable, professional trading operation",
@@ -779,6 +1007,8 @@ export const modules: Module[] = [
   },
   {
     id: 21,
+    masterId: 21,
+    track: "core",
     slug: "macro-awareness",
     title: "Macro Awareness & News Trading",
     subtitle: "Understanding the big picture that moves markets",
@@ -819,6 +1049,8 @@ export const modules: Module[] = [
   },
   {
     id: 22,
+    masterId: 28,
+    track: "core",
     slug: "order-flow-and-depth-of-market",
     title: "Order Flow & Depth of Market",
     subtitle: "Reading the invisible hand behind every price move",
@@ -875,6 +1107,8 @@ This approach dramatically improves your entry timing and reduces the frequency 
   },
   {
     id: 23,
+    masterId: 43,
+    track: "core",
     slug: "multi-asset-correlation",
     title: "Multi-Asset Correlation & Intermarket Analysis",
     subtitle: "How global markets move together — and how to trade it",
@@ -937,6 +1171,7 @@ Track correlations over a rolling 20-day and 60-day window. When a historically 
   },
   {
     id: 24,
+    track: "masterclass",
     slug: "advanced-risk-and-portfolio-management",
     title: "Advanced Risk & Portfolio Management",
     subtitle: "Managing multiple positions and protecting your account at scale",
@@ -993,6 +1228,7 @@ The traders who survive long-term are not the ones who make the most money in go
   },
   {
     id: 25,
+    track: "masterclass",
     slug: "trading-the-news-and-economic-events",
     title: "Trading News & Economic Events",
     subtitle: "Turning high-impact data releases into structured opportunities",
@@ -1053,6 +1289,7 @@ Rule 4: Define in advance which events you will and won't trade. Some traders on
   },
   {
     id: 26,
+    track: "masterclass",
     slug: "prop-firm-mastery",
     title: "Prop Firm Mastery",
     subtitle: "How to pass challenges, get funded, and scale to six figures",
@@ -1111,6 +1348,7 @@ The end goal is to use prop firm capital to build your own trading capital. Take
   },
   {
     id: 27,
+    track: "masterclass",
     slug: "building-a-trading-system",
     title: "Building a Complete Trading System",
     subtitle: "From edge to execution — a systematic approach to consistent profits",
@@ -1182,3 +1420,15 @@ export const getModuleBySlug = (slug: string): Module | undefined =>
 
 export const getModuleById = (id: number): Module | undefined =>
   modules.find((m) => m.id === id);
+
+/**
+ * Display position of a module in the course (1-based, always contiguous).
+ *
+ * Use this for ANY user-facing module number. `id` is a stable storage key
+ * used by progress tracking, notes and quizzes — it is deliberately not
+ * sequential, so rendering it directly produces gaps (1, 2, 3, 6, 7 ...).
+ */
+export function getModuleNumber(id: number): number {
+  const idx = modules.findIndex((m) => m.id === id);
+  return idx === -1 ? 0 : idx + 1;
+}

@@ -10,8 +10,8 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useProgress } from "@/contexts/ProgressContext";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { modules } from "@/lib/courseData";
+import { useAuth } from "@/hooks/useAuth";
+import { modules, getModuleNumber } from "@/lib/courseData";
 import {
   CheckCircle, BookOpen, TrendingUp, Shield, ChevronRight, Star,
   Lock, Loader2, LogIn, ChevronDown, Award, Users, Clock,
@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import { getLoginUrl } from "@/const";
+
 
 const HERO_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_main-Hcq3xbNpXshZu4QJBD2iFd.webp";
 const MODULES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663464353460/hfu5eaqfL7vKbCMjXVGZk2/hero_modules-czxsJ5e7raxyrPBiEkyqA3.webp";
@@ -69,7 +69,7 @@ const faqs = [
 export default function Landing() {
   const [, navigate] = useLocation();
   const { hasAccess } = useProgress();
-  const { isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading , login} = useAuth();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showAllModules, setShowAllModules] = useState(false);
 
@@ -86,7 +86,7 @@ export default function Landing() {
 
   const handleEnroll = () => {
     if (!isAuthenticated) {
-      window.location.href = getLoginUrl();
+      login();
       return;
     }
     checkoutMutation.mutate({ origin: window.location.origin });
@@ -351,7 +351,7 @@ export default function Landing() {
               <div key={mod.id} className="flex items-start gap-4 p-4 bg-white rounded-lg border module-card" style={{ borderColor: "#E8E5DE" }}>
                 <div className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black"
                   style={{ background: "rgba(201,168,76,0.1)", color: "#C9A84C", fontFamily: "'Playfair Display', serif" }}>
-                  {String(mod.id).padStart(2, "0")}
+                  {String(getModuleNumber(mod.id)).padStart(2, "0")}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
